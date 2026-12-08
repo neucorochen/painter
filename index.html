@@ -9,16 +9,16 @@
         --aero-glass-bg: linear-gradient(135deg, rgba(255,255,255,0.58) 0%, rgba(210,238,255,0.42) 50%, rgba(180,225,255,0.52) 100%);
         --aero-border-outer: rgba(30,85,140,0.65);
         --aero-border-inner: rgba(255,255,255,0.85);
-        --aero-accent: #1b8dff;
         --aero-text: #0f2942;
         --aero-shadow: 0 20px 50px rgba(0,35,75,0.45), 0 0 0 1px var(--aero-border-outer), inset 0 1px 1px var(--aero-border-inner);
         --font-ui: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     }
     * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
-    body, html {
+    html, body {
         margin: 0; padding: 0; width: 100%; height: 100%;
         overflow: hidden; font-family: var(--font-ui);
         color: var(--aero-text); background: #1a8cff;
+        overscroll-behavior: none;
     }
     #wallpaper-layer { position: fixed; inset: 0; z-index: 0; transition: background 0.8s ease; overflow: hidden; }
     .theme-bliss {
@@ -317,6 +317,7 @@
         box-shadow: inset 0 2px 8px rgba(0,35,75,0.22);
         overflow: auto; padding: 18px; position: relative;
         display: flex; align-items: flex-start; justify-content: flex-start;
+        touch-action: none; -ms-touch-action: none;
     }
     .canvas-stage {
         position: relative; background-color: #ffffff;
@@ -329,10 +330,12 @@
         background-position: 0 0, 0 8px, 8px -8px, -8px 0;
         box-shadow: 0 6px 22px rgba(0,30,65,0.32), 0 0 0 1px #7fa4c9;
         flex-shrink: 0; transform-origin: top left;
+        touch-action: none; -ms-touch-action: none;
     }
     #layers-stack {
         position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-        touch-action: none; cursor: crosshair;
+        touch-action: none; -ms-touch-action: none;
+        cursor: crosshair; overscroll-behavior: contain;
     }
     .layer-canvas {
         position: absolute; top: 0; left: 0;
@@ -737,15 +740,15 @@
                 <span class="window-title" id="window-title-text">Безымянный — Aero Paint</span>
             </div>
             <div class="title-controls-right">
-                <button class="aero-pill-btn" id="theme-switch-btn" title="Сменить обои рабочего стола">
+                <button class="aero-pill-btn" id="theme-switch-btn" title="Сменить обои">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0e68c4" stroke-width="2.2">
                         <circle cx="12" cy="12" r="5"/>
                         <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
                     </svg>
                     <span id="theme-label">Обои: Небо и холмы</span>
                 </button>
-                <button class="aero-pill-btn" id="sound-toggle-btn" title="Включить или выключить звуковые эффекты Aero">
-                    <svg id="sound-icon-on" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0e68c4" stroke-width="2.2">
+                <button class="aero-pill-btn" id="sound-toggle-btn" title="Звуковые эффекты">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0e68c4" stroke-width="2.2">
                         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#70bfff"/>
                         <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
                     </svg>
@@ -755,10 +758,10 @@
                     <button class="win7-btn" id="btn-minimize" title="Свернуть">
                         <svg width="10" height="10" viewBox="0 0 10 10"><rect x="1" y="7" width="8" height="1.8" fill="currentColor"/></svg>
                     </button>
-                    <button class="win7-btn" id="btn-maximize" title="Развернуть / Восстановить">
+                    <button class="win7-btn" id="btn-maximize" title="Развернуть">
                         <svg width="10" height="10" viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
                     </button>
-                    <button class="win7-btn close-btn" id="btn-close" title="Закрыть (Очистить и сбросить)">
+                    <button class="win7-btn close-btn" id="btn-close" title="Закрыть">
                         <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 2L8 8M8 2L2 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
                     </button>
                 </div>
@@ -931,9 +934,9 @@
                         <div id="layers-stack"></div>
                         <canvas id="preview-canvas" width="760" height="460"></canvas>
                         <div id="grid-overlay"></div>
-                        <div class="resize-handle right" data-resize="right" title="Изменить ширину холста"></div>
-                        <div class="resize-handle bottom" data-resize="bottom" title="Изменить высоту холста"></div>
-                        <div class="resize-handle corner" data-resize="corner" title="Изменить ширину и высоту холста"></div>
+                        <div class="resize-handle right" data-resize="right" title="Ширина"></div>
+                        <div class="resize-handle bottom" data-resize="bottom" title="Высота"></div>
+                        <div class="resize-handle corner" data-resize="corner" title="Ширина и высота"></div>
                         <div id="text-tool-overlay">
                             <textarea id="text-tool-input" placeholder="Введите текст..."></textarea>
                             <div class="text-tool-actions">
@@ -947,7 +950,7 @@
                 <aside class="right-layers-panel" id="right-layers-panel">
                     <div class="layers-header">
                         <span class="layers-header-title">Слои</span>
-                        <button class="layer-tool-mini" id="toggle-layers-panel-btn" style="max-width: 24px; height: 20px;" title="Свернуть панель слоёв">◫</button>
+                        <button class="layer-tool-mini" id="toggle-layers-panel-btn" style="max-width: 24px; height: 20px;" title="Свернуть панель">◫</button>
                     </div>
                     <div class="layers-controls-area">
                         <div class="layer-prop-row">
@@ -968,18 +971,18 @@
                     <div class="layers-list-scroll" id="layers-list-container"></div>
                     <div class="layers-footer-bar">
                         <button class="layer-tool-mini" id="btn-layer-add" title="Новый слой">+</button>
-                        <button class="layer-tool-mini" id="btn-layer-dup" title="Дублировать слой">⧉</button>
+                        <button class="layer-tool-mini" id="btn-layer-dup" title="Дублировать">⧉</button>
                         <button class="layer-tool-mini" id="btn-layer-up" title="Выше">↑</button>
                         <button class="layer-tool-mini" id="btn-layer-down" title="Ниже">↓</button>
                         <button class="layer-tool-mini" id="btn-layer-merge" title="Объединить с нижним">⤓</button>
-                        <button class="layer-tool-mini" id="btn-layer-del" title="Удалить слой">🗑</button>
+                        <button class="layer-tool-mini" id="btn-layer-del" title="Удалить">🗑</button>
                     </div>
                 </aside>
             </div>
 
             <section class="palette-bar">
                 <div class="active-colors-box" title="Основной (ЛКМ) / Фоновый (ПКМ)">
-                    <div class="swatch-primary" id="swatch-primary" style="background-color: #000000;" title="Основной цвет — нажмите для цветового круга"></div>
+                    <div class="swatch-primary" id="swatch-primary" style="background-color: #000000;" title="Основной цвет"></div>
                     <div class="swatch-secondary" id="swatch-secondary" style="background-color: #ffffff;" title="Фоновый цвет"></div>
                     <button class="swap-colors-btn" id="swap-colors-btn" title="Поменять цвета (X)">⇄</button>
                 </div>
@@ -1056,6 +1059,9 @@
 (function () {
     'use strict';
 
+    // Планшет: гарантируем фокус документа
+    window.addEventListener('pointerdown', () => { try { window.focus(); } catch (e) {} }, true);
+
     // ======================= ЗВУК =======================
     class AeroSoundEngine {
         constructor() { this.enabled = true; this.ctx = null; }
@@ -1071,15 +1077,14 @@
             try {
                 this.init(); if (!this.ctx) return;
                 const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(1180, now);
-                osc.frequency.exponentialRampToValueAtTime(620, now + 0.045);
-                gain.gain.setValueAtTime(0.08, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-                osc.connect(gain); gain.connect(this.ctx.destination);
-                osc.start(now); osc.stop(now + 0.055);
+                const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(1180, now);
+                o.frequency.exponentialRampToValueAtTime(620, now + 0.045);
+                g.gain.setValueAtTime(0.08, now);
+                g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                o.connect(g); g.connect(this.ctx.destination);
+                o.start(now); o.stop(now + 0.055);
             } catch (e) {}
         }
         playBubblePop() {
@@ -1087,15 +1092,14 @@
             try {
                 this.init(); if (!this.ctx) return;
                 const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(340, now);
-                osc.frequency.exponentialRampToValueAtTime(980, now + 0.09);
-                gain.gain.setValueAtTime(0.1, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-                osc.connect(gain); gain.connect(this.ctx.destination);
-                osc.start(now); osc.stop(now + 0.11);
+                const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(340, now);
+                o.frequency.exponentialRampToValueAtTime(980, now + 0.09);
+                g.gain.setValueAtTime(0.1, now);
+                g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                o.connect(g); g.connect(this.ctx.destination);
+                o.start(now); o.stop(now + 0.11);
             } catch (e) {}
         }
     }
@@ -1132,38 +1136,32 @@
         };
     }
     for (let i = 0; i < 24; i++) bubbles.push(createBubble(true));
-    function drawAeroBubble(targetCtx, x, y, r, hueShift = 190) {
-        targetCtx.save();
-        const grad = targetCtx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
-        grad.addColorStop(0, 'rgba(255,255,255,0.05)');
-        grad.addColorStop(0.68, `hsla(${hueShift}, 95%, 75%, 0.14)`);
-        grad.addColorStop(0.88, `hsla(${(hueShift + 110) % 360}, 95%, 72%, 0.38)`);
-        grad.addColorStop(1, 'rgba(255,255,255,0.72)');
-        targetCtx.beginPath();
-        targetCtx.arc(x, y, r, 0, Math.PI * 2);
-        targetCtx.fillStyle = grad;
-        targetCtx.fill();
-        targetCtx.lineWidth = Math.max(1, r * 0.04);
-        targetCtx.strokeStyle = 'rgba(255,255,255,0.65)';
-        targetCtx.stroke();
-        targetCtx.beginPath();
-        targetCtx.ellipse(x - r * 0.34, y - r * 0.34, r * 0.28, r * 0.15, -Math.PI / 4, 0, Math.PI * 2);
-        targetCtx.fillStyle = 'rgba(255,255,255,0.88)';
-        targetCtx.fill();
-        targetCtx.beginPath();
-        targetCtx.arc(x + r * 0.38, y + r * 0.36, r * 0.09, 0, Math.PI * 2);
-        targetCtx.fillStyle = 'rgba(255,255,255,0.65)';
-        targetCtx.fill();
-        targetCtx.restore();
+    function drawAeroBubble(t, x, y, r, hue = 190) {
+        t.save();
+        const g = t.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+        g.addColorStop(0, 'rgba(255,255,255,0.05)');
+        g.addColorStop(0.68, `hsla(${hue},95%,75%,0.14)`);
+        g.addColorStop(0.88, `hsla(${(hue + 110) % 360},95%,72%,0.38)`);
+        g.addColorStop(1, 'rgba(255,255,255,0.72)');
+        t.beginPath(); t.arc(x, y, r, 0, Math.PI * 2);
+        t.fillStyle = g; t.fill();
+        t.lineWidth = Math.max(1, r * 0.04);
+        t.strokeStyle = 'rgba(255,255,255,0.65)'; t.stroke();
+        t.beginPath();
+        t.ellipse(x - r * 0.34, y - r * 0.34, r * 0.28, r * 0.15, -Math.PI / 4, 0, Math.PI * 2);
+        t.fillStyle = 'rgba(255,255,255,0.88)'; t.fill();
+        t.beginPath();
+        t.arc(x + r * 0.38, y + r * 0.36, r * 0.09, 0, Math.PI * 2);
+        t.fillStyle = 'rgba(255,255,255,0.65)'; t.fill();
+        t.restore();
     }
     function animateBackground() {
         bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
         for (let i = 0; i < bubbles.length; i++) {
             const b = bubbles[i];
-            b.y -= b.speedY;
-            b.wobblePhase += b.wobbleSpeed;
-            const drawX = b.x + Math.sin(b.wobblePhase) * 18;
-            drawAeroBubble(bgCtx, drawX, b.y, b.r, b.hueShift);
+            b.y -= b.speedY; b.wobblePhase += b.wobbleSpeed;
+            const dx = b.x + Math.sin(b.wobblePhase) * 18;
+            drawAeroBubble(bgCtx, dx, b.y, b.r, b.hueShift);
             if (b.y < -b.r - 20) bubbles[i] = createBubble(false);
         }
         requestAnimationFrame(animateBackground);
@@ -1175,7 +1173,6 @@
     const pCtx = previewCanvas.getContext('2d');
     const canvasStage = document.getElementById('canvas-stage');
     const gridOverlay = document.getElementById('grid-overlay');
-    const layersStack = document.getElementById('layers-stack');
 
     const state = {
         width: 760, height: 460,
@@ -1189,50 +1186,52 @@
         zoom: 1,
         showGrid: false,
         isDrawing: false,
-        startX: 0, startY: 0, lastX: 0, lastY: 0,
-        lastPressure: 0.5, activeButton: 0,
+        activeButton: 0,
+        startX: 0, startY: 0,
+        lastX: 0, lastY: 0,
+        lastPressure: 0.5,
         sprayTimer: null,
         layers: [], activeLayerId: null, layerCounter: 1,
         history: [], redoStack: [], maxHistory: 30,
-        isRestoring: false, isPointerDown: false
+        isRestoring: false,
+        strokeDirty: false
     };
 
     const toolDescriptions = {
-        pencil: 'Карандаш: жёсткий пиксельный контур, нажим не влияет на толщину.',
+        pencil: 'Карандаш: жёсткий пиксельный контур. Нажим не влияет на толщину.',
         brush: 'Кисть: мягкие края, толщина зависит от нажима пера.',
-        spray: 'Аэрозоль: распыление краски баллончиком.',
-        fill: 'Заливка: заполняет замкнутую область на активном слое.',
-        picker: 'Пипетка: берёт цвет со сведённого изображения (ЛКМ — основной, ПКМ — фоновый).',
-        eraser: 'Ластик: стирает пиксели активного слоя.',
-        line: 'Линия: Shift для угла кратного 45°.',
-        rect: 'Прямоугольник: Shift для квадрата.',
-        ellipse: 'Эллипс: Shift для круга.',
+        spray: 'Аэрозоль: распыление краски.',
+        fill: 'Заливка: заполняет замкнутую область.',
+        picker: 'Пипетка: ЛКМ — основной, ПКМ — фоновый.',
+        eraser: 'Ластик: стирает пиксели слоя.',
+        line: 'Линия: Shift — угол 45°.',
+        rect: 'Прямоугольник: Shift — квадрат.',
+        ellipse: 'Эллипс: Shift — круг.',
         roundrect: 'Скруглённый прямоугольник.',
-        bubble: 'Пузырь Frutiger Aero: штамп глянцевого пузыря.',
-        star: 'Звезда: пятиконечная.',
-        text: 'Текст: щёлкните по холсту, чтобы добавить надпись.',
-        zoom: 'Лупа: ЛКМ приближает, ПКМ отдаляет.'
+        bubble: 'Пузырь Aero.',
+        star: 'Звезда.',
+        text: 'Текст: щёлкните по холсту.',
+        zoom: 'Лупа: ЛКМ +, ПКМ −.'
     };
 
     // ======================= ЦВЕТА =======================
     function hexToRgb(hex) {
-        const clean = hex.replace('#', '');
-        if (clean.length !== 6) return null;
-        const num = parseInt(clean, 16);
-        if (isNaN(num)) return null;
-        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+        const c = hex.replace('#', '');
+        if (c.length !== 6) return null;
+        const n = parseInt(c, 16);
+        if (isNaN(n)) return null;
+        return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
     }
     function rgbToHex(r, g, b) {
         return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
     }
-    function hexToRgba(hex, alpha) {
-        const rgb = hexToRgb(hex);
-        if (!rgb) return `rgba(0,0,0,${alpha})`;
-        return `rgba(${rgb.r},${rgb.g},${rgb.b},${alpha})`;
+    function hexToRgba(hex, a) {
+        const c = hexToRgb(hex);
+        return c ? `rgba(${c.r},${c.g},${c.b},${a})` : `rgba(0,0,0,${a})`;
     }
 
     // ======================= СЛОИ =======================
-    function createLayerObject(name, fillBgColor = null) {
+    function createLayerObject(name, fill = null) {
         const id = 'layer_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
         const w = Math.max(32, state.width || 760);
         const h = Math.max(32, state.height || 460);
@@ -1242,19 +1241,13 @@
         canvas.style.width = `${w * state.zoom}px`;
         canvas.style.height = `${h * state.zoom}px`;
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        if (fillBgColor) { ctx.fillStyle = fillBgColor; ctx.fillRect(0, 0, w, h); }
-        return {
-            id,
-            name: name || `Слой ${state.layerCounter++}`,
-            visible: true, opacity: 1, blendMode: 'source-over',
-            canvas, ctx
-        };
+        if (fill) { ctx.fillStyle = fill; ctx.fillRect(0, 0, w, h); }
+        return { id, name: name || `Слой ${state.layerCounter++}`, visible: true, opacity: 1, blendMode: 'source-over', canvas, ctx };
     }
     function getActiveLayer() {
         if (!state.layers.length) {
             const fb = createLayerObject('Фон', '#ffffff');
-            state.layers.push(fb);
-            state.activeLayerId = fb.id;
+            state.layers.push(fb); state.activeLayerId = fb.id;
         }
         return state.layers.find(l => l.id === state.activeLayerId) || state.layers[0];
     }
@@ -1266,10 +1259,10 @@
         }
         return l.ctx;
     }
-    function mapBlendModeToCSS(mode) {
-        if (mode === 'multiply') return 'multiply';
-        if (mode === 'screen') return 'screen';
-        if (mode === 'overlay') return 'overlay';
+    function mapBlendMode(m) {
+        if (m === 'multiply') return 'multiply';
+        if (m === 'screen') return 'screen';
+        if (m === 'overlay') return 'overlay';
         return 'normal';
     }
     function syncLayersDOM() {
@@ -1282,7 +1275,7 @@
             layer.canvas.style.height = `${state.height * state.zoom}px`;
             layer.canvas.style.display = layer.visible ? 'block' : 'none';
             layer.canvas.style.opacity = String(layer.opacity);
-            layer.canvas.style.mixBlendMode = mapBlendModeToCSS(layer.blendMode);
+            layer.canvas.style.mixBlendMode = mapBlendMode(layer.blendMode);
             layersStackEl.appendChild(layer.canvas);
         });
         renderLayersPanelUI();
@@ -1293,25 +1286,23 @@
         const activeLayer = getActiveLayer();
         if (activeLayer) {
             document.getElementById('layer-blend-select').value = activeLayer.blendMode;
-            const opPct = Math.round(activeLayer.opacity * 100);
-            document.getElementById('layer-opacity-slider').value = opPct;
-            document.getElementById('layer-opacity-val').textContent = `${opPct}%`;
+            const pct = Math.round(activeLayer.opacity * 100);
+            document.getElementById('layer-opacity-slider').value = pct;
+            document.getElementById('layer-opacity-val').textContent = `${pct}%`;
         }
-        const activeIdx = state.layers.findIndex(l => l.id === state.activeLayerId);
-        document.getElementById('btn-layer-up').disabled = activeIdx >= state.layers.length - 1;
-        document.getElementById('btn-layer-down').disabled = activeIdx <= 0;
-        document.getElementById('btn-layer-merge').disabled = activeIdx <= 0;
+        const idx = state.layers.findIndex(l => l.id === state.activeLayerId);
+        document.getElementById('btn-layer-up').disabled = idx >= state.layers.length - 1;
+        document.getElementById('btn-layer-down').disabled = idx <= 0;
+        document.getElementById('btn-layer-merge').disabled = idx <= 0;
         document.getElementById('btn-layer-del').disabled = state.layers.length <= 1;
-
         for (let i = state.layers.length - 1; i >= 0; i--) {
             const layer = state.layers[i];
             const isActive = layer.id === state.activeLayerId;
             const card = document.createElement('div');
             card.className = 'layer-item-card' + (isActive ? ' active' : '');
-
             const visBtn = document.createElement('button');
             visBtn.className = 'layer-vis-btn';
-            visBtn.title = layer.visible ? 'Скрыть слой' : 'Показать слой';
+            visBtn.title = layer.visible ? 'Скрыть' : 'Показать';
             visBtn.innerHTML = layer.visible
                 ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0d5cb0" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
                 : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7a95b0" stroke-width="2.2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M1 1l22 22"/></svg>';
@@ -1320,11 +1311,9 @@
                 layer.visible = !layer.visible;
                 syncLayersDOM(); pushHistory(); sfx.playGlassClick();
             });
-
             const thumb = document.createElement('img');
             thumb.className = 'layer-thumb';
             try { thumb.src = layer.canvas.toDataURL('image/png'); } catch (e) {}
-
             const info = document.createElement('div');
             info.className = 'layer-info';
             const nameEl = document.createElement('div');
@@ -1334,35 +1323,25 @@
             nameEl.addEventListener('dblclick', (e) => {
                 e.stopPropagation();
                 openAeroModal('Переименовать слой', `
-                    <div class="dialog-row">
-                        <label>Название:</label>
-                        <input type="text" id="rename-layer-input" class="aero-input" style="width:200px;" value="${layer.name.replace(/"/g, '&quot;')}">
-                    </div>
+                    <div class="dialog-row"><label>Название:</label>
+                    <input type="text" id="rename-layer-input" class="aero-input" style="width:200px;" value="${layer.name.replace(/"/g, '&quot;')}"></div>
                     <div class="dialog-footer">
                         <button class="ribbon-btn" id="ren-cancel">Отмена</button>
                         <button class="aero-primary-btn" id="ren-ok">Сохранить</button>
-                    </div>
-                `);
+                    </div>`);
                 document.getElementById('ren-cancel').onclick = closeAeroModal;
                 document.getElementById('ren-ok').onclick = () => {
-                    const val = document.getElementById('rename-layer-input').value.trim();
-                    if (val) layer.name = val;
-                    closeAeroModal();
-                    renderLayersPanelUI();
-                    pushHistory();
+                    const v = document.getElementById('rename-layer-input').value.trim();
+                    if (v) layer.name = v;
+                    closeAeroModal(); renderLayersPanelUI(); pushHistory();
                 };
             });
-
-            const metaEl = document.createElement('div');
-            metaEl.className = 'layer-meta';
-            const blendNames = { 'source-over': 'Обычный', 'multiply': 'Умножение', 'screen': 'Осветление', 'overlay': 'Наложение' };
-            metaEl.textContent = `${blendNames[layer.blendMode] || 'Обычный'} • ${Math.round(layer.opacity * 100)}%`;
-
-            info.appendChild(nameEl);
-            info.appendChild(metaEl);
-            card.appendChild(visBtn);
-            card.appendChild(thumb);
-            card.appendChild(info);
+            const meta = document.createElement('div');
+            meta.className = 'layer-meta';
+            const bn = { 'source-over': 'Обычный', 'multiply': 'Умножение', 'screen': 'Осветление', 'overlay': 'Наложение' };
+            meta.textContent = `${bn[layer.blendMode] || 'Обычный'} • ${Math.round(layer.opacity * 100)}%`;
+            info.appendChild(nameEl); info.appendChild(meta);
+            card.appendChild(visBtn); card.appendChild(thumb); card.appendChild(info);
             card.addEventListener('click', () => {
                 commitTextOverlay();
                 state.activeLayerId = layer.id;
@@ -1372,45 +1351,39 @@
             container.appendChild(card);
         }
     }
-
     const baseLayer = createLayerObject('Фон', '#ffffff');
-    state.layers.push(baseLayer);
-    state.activeLayerId = baseLayer.id;
+    state.layers.push(baseLayer); state.activeLayerId = baseLayer.id;
 
-    function addNewLayer(name = null, imgToDraw = null) {
-        const layer = createLayerObject(name);
-        if (imgToDraw) layer.ctx.drawImage(imgToDraw, 0, 0);
-        const idx = state.layers.findIndex(l => l.id === state.activeLayerId);
-        state.layers.splice(idx + 1, 0, layer);
-        state.activeLayerId = layer.id;
+    function addNewLayer(name = null, img = null) {
+        const l = createLayerObject(name);
+        if (img) l.ctx.drawImage(img, 0, 0);
+        const idx = state.layers.findIndex(x => x.id === state.activeLayerId);
+        state.layers.splice(idx + 1, 0, l);
+        state.activeLayerId = l.id;
         syncLayersDOM(); pushHistory(); sfx.playBubblePop();
     }
     function duplicateActiveLayer() {
-        const src = getActiveLayer();
-        if (!src) return;
-        const copy = createLayerObject(src.name + ' (копия)');
-        copy.opacity = src.opacity;
-        copy.blendMode = src.blendMode;
-        copy.visible = src.visible;
-        copy.ctx.drawImage(src.canvas, 0, 0);
+        const src = getActiveLayer(); if (!src) return;
+        const cp = createLayerObject(src.name + ' (копия)');
+        cp.opacity = src.opacity; cp.blendMode = src.blendMode; cp.visible = src.visible;
+        cp.ctx.drawImage(src.canvas, 0, 0);
         const idx = state.layers.findIndex(l => l.id === src.id);
-        state.layers.splice(idx + 1, 0, copy);
-        state.activeLayerId = copy.id;
+        state.layers.splice(idx + 1, 0, cp);
+        state.activeLayerId = cp.id;
         syncLayersDOM(); pushHistory(); sfx.playGlassClick();
     }
     function moveActiveLayer(dir) {
         const idx = state.layers.findIndex(l => l.id === state.activeLayerId);
-        const targetIdx = idx + dir;
-        if (idx < 0 || targetIdx < 0 || targetIdx >= state.layers.length) return;
-        const [moved] = state.layers.splice(idx, 1);
-        state.layers.splice(targetIdx, 0, moved);
+        const t = idx + dir;
+        if (idx < 0 || t < 0 || t >= state.layers.length) return;
+        const [m] = state.layers.splice(idx, 1);
+        state.layers.splice(t, 0, m);
         syncLayersDOM(); pushHistory(); sfx.playGlassClick();
     }
     function mergeLayerDown() {
         const idx = state.layers.findIndex(l => l.id === state.activeLayerId);
         if (idx <= 0) return;
-        const top = state.layers[idx];
-        const bottom = state.layers[idx - 1];
+        const top = state.layers[idx], bottom = state.layers[idx - 1];
         if (top.visible) {
             bottom.ctx.save();
             bottom.ctx.globalAlpha = top.opacity;
@@ -1426,33 +1399,28 @@
     function flattenAllLayers() {
         if (state.layers.length <= 1) return;
         const flat = composeAllLayersToCanvas(false);
-        const newBase = createLayerObject('Сведённый фон', null);
-        newBase.ctx.drawImage(flat, 0, 0);
-        state.layers = [newBase];
-        state.activeLayerId = newBase.id;
+        const nb = createLayerObject('Сведённый фон', null);
+        nb.ctx.drawImage(flat, 0, 0);
+        state.layers = [nb]; state.activeLayerId = nb.id;
         syncLayersDOM(); pushHistory(); sfx.playBubblePop();
-        showToast('Все слои сведены в один');
+        showToast('Все слои сведены');
     }
     function deleteActiveLayer() {
         if (state.layers.length <= 1) return;
         const idx = state.layers.findIndex(l => l.id === state.activeLayerId);
         state.layers.splice(idx, 1);
-        const nextIdx = Math.max(0, idx - 1);
-        state.activeLayerId = state.layers[nextIdx].id;
+        state.activeLayerId = state.layers[Math.max(0, idx - 1)].id;
         syncLayersDOM(); pushHistory(); sfx.playGlassClick();
     }
-    function composeAllLayersToCanvas(fillWhiteIfJpeg = false) {
+    function composeAllLayersToCanvas(whiteBg = false) {
         const out = document.createElement('canvas');
         out.width = state.width; out.height = state.height;
-        const oCtx = out.getContext('2d');
-        if (fillWhiteIfJpeg) { oCtx.fillStyle = '#ffffff'; oCtx.fillRect(0, 0, state.width, state.height); }
-        state.layers.forEach(layer => {
-            if (!layer.visible) return;
-            oCtx.save();
-            oCtx.globalAlpha = layer.opacity;
-            oCtx.globalCompositeOperation = layer.blendMode;
-            oCtx.drawImage(layer.canvas, 0, 0);
-            oCtx.restore();
+        const c = out.getContext('2d');
+        if (whiteBg) { c.fillStyle = '#fff'; c.fillRect(0, 0, state.width, state.height); }
+        state.layers.forEach(l => {
+            if (!l.visible) return;
+            c.save(); c.globalAlpha = l.opacity; c.globalCompositeOperation = l.blendMode;
+            c.drawImage(l.canvas, 0, 0); c.restore();
         });
         return out;
     }
@@ -1468,27 +1436,21 @@
         sfx.playGlassClick();
     });
     document.getElementById('layer-blend-select').addEventListener('change', (e) => {
-        const layer = getActiveLayer();
-        if (!layer) return;
-        layer.blendMode = e.target.value;
+        const l = getActiveLayer(); if (!l) return;
+        l.blendMode = e.target.value;
         syncLayersDOM(); pushHistory();
     });
-    const layerOpacitySlider = document.getElementById('layer-opacity-slider');
-    layerOpacitySlider.addEventListener('input', (e) => {
-        const layer = getActiveLayer();
-        if (!layer) return;
-        const val = parseInt(e.target.value, 10);
-        layer.opacity = val / 100;
-        layer.canvas.style.opacity = layer.opacity;
-        document.getElementById('layer-opacity-val').textContent = `${val}%`;
+    const opSlider = document.getElementById('layer-opacity-slider');
+    opSlider.addEventListener('input', (e) => {
+        const l = getActiveLayer(); if (!l) return;
+        const v = parseInt(e.target.value, 10);
+        l.opacity = v / 100;
+        l.canvas.style.opacity = l.opacity;
+        document.getElementById('layer-opacity-val').textContent = `${v}%`;
     });
-    layerOpacitySlider.addEventListener('change', () => {
-        renderLayersPanelUI(); pushHistory();
-    });
+    opSlider.addEventListener('change', () => { renderLayersPanelUI(); pushHistory(); });
 
     // ======================= ИСТОРИЯ =======================
-    // ВАЖНО: снимок делается ТОЛЬКО после завершения действия (рисования/операции),
-    // а не до него. pushHistory() клонирует ImageData всех слоёв.
     function snapshotState() {
         return {
             width: state.width, height: state.height,
@@ -1516,23 +1478,16 @@
     function restoreSnapshot(snap) {
         state.isRestoring = true;
         try {
-            state.width = snap.width;
-            state.height = snap.height;
-            previewCanvas.width = snap.width;
-            previewCanvas.height = snap.height;
+            state.width = snap.width; state.height = snap.height;
+            previewCanvas.width = snap.width; previewCanvas.height = snap.height;
             document.getElementById('canvas-size-label').textContent = `${snap.width} × ${snap.height} пкс`;
-
             state.layers = snap.layers.map(item => {
                 const c = document.createElement('canvas');
                 c.width = snap.width; c.height = snap.height;
                 c.className = 'layer-canvas';
-                const lCtx = c.getContext('2d', { willReadFrequently: true });
-                lCtx.putImageData(item.data, 0, 0);
-                return {
-                    id: item.id, name: item.name, visible: item.visible,
-                    opacity: item.opacity, blendMode: item.blendMode,
-                    canvas: c, ctx: lCtx
-                };
+                const cx = c.getContext('2d', { willReadFrequently: true });
+                cx.putImageData(item.data, 0, 0);
+                return { id: item.id, name: item.name, visible: item.visible, opacity: item.opacity, blendMode: item.blendMode, canvas: c, ctx: cx };
             });
             state.activeLayerId = snap.activeLayerId;
             applyZoom(state.zoom);
@@ -1546,45 +1501,38 @@
         if (state.isRestoring) return;
         if (state.history.length <= 1) return;
         sfx.playGlassClick();
-        const current = state.history.pop();
-        state.redoStack.push(current);
+        state.redoStack.push(state.history.pop());
         restoreSnapshot(state.history[state.history.length - 1]);
     }
     function redo() {
         if (state.isRestoring) return;
-        if (state.redoStack.length === 0) return;
+        if (!state.redoStack.length) return;
         sfx.playGlassClick();
-        const next = state.redoStack.pop();
-        state.history.push(next);
-        restoreSnapshot(next);
+        const n = state.redoStack.pop();
+        state.history.push(n);
+        restoreSnapshot(n);
     }
 
-    // ======================= РАЗМЕР/ЗУМ =======================
-    function setCanvasDimensions(w, h, preserveContent = true) {
+    // ======================= РАЗМЕР / ЗУМ =======================
+    function setCanvasDimensions(w, h, preserve = true) {
         w = Math.max(32, Math.min(2400, Math.round(w)));
         h = Math.max(32, Math.min(2400, Math.round(h)));
         state.width = w; state.height = h;
         previewCanvas.width = w; previewCanvas.height = h;
-        state.layers.forEach((layer, idx) => {
-            let savedImg = null;
-            if (preserveContent) {
-                try { savedImg = layer.ctx.getImageData(0, 0, layer.canvas.width, layer.canvas.height); } catch (e) {}
-            }
-            layer.canvas.width = w; layer.canvas.height = h;
-            if (idx === 0 && !preserveContent) {
-                layer.ctx.fillStyle = state.secondaryColor;
-                layer.ctx.fillRect(0, 0, w, h);
-            }
-            if (savedImg) layer.ctx.putImageData(savedImg, 0, 0);
+        state.layers.forEach((l, i) => {
+            let saved = null;
+            if (preserve) { try { saved = l.ctx.getImageData(0, 0, l.canvas.width, l.canvas.height); } catch (e) {} }
+            l.canvas.width = w; l.canvas.height = h;
+            if (i === 0 && !preserve) { l.ctx.fillStyle = state.secondaryColor; l.ctx.fillRect(0, 0, w, h); }
+            if (saved) l.ctx.putImageData(saved, 0, 0);
         });
         document.getElementById('canvas-size-label').textContent = `${w} × ${h} пкс`;
         applyZoom(state.zoom);
         syncLayersDOM();
     }
-    function applyZoom(newZoom) {
-        state.zoom = Math.max(1, Math.min(4, newZoom));
-        const dw = state.width * state.zoom;
-        const dh = state.height * state.zoom;
+    function applyZoom(z) {
+        state.zoom = Math.max(1, Math.min(4, z));
+        const dw = state.width * state.zoom, dh = state.height * state.zoom;
         canvasStage.style.width = `${dw}px`;
         canvasStage.style.height = `${dh}px`;
         layersStackEl.style.width = `${dw}px`;
@@ -1597,7 +1545,7 @@
         });
         document.getElementById('zoom-slider').value = state.zoom;
         document.getElementById('zoom-percent-label').textContent = `${state.zoom * 100}%`;
-        if (state.showGrid && state.zoom >= 1) {
+        if (state.showGrid) {
             gridOverlay.style.display = 'block';
             gridOverlay.style.backgroundSize = `${state.zoom}px ${state.zoom}px`;
         } else {
@@ -1605,34 +1553,31 @@
         }
     }
 
-    // ======================= РАЗМЕР МАРКЕРАМИ =======================
-    let resizingEdge = null;
-    let resizeStartMouse = { x: 0, y: 0 };
-    let resizeStartSize = { w: 0, h: 0 };
-    document.querySelectorAll('.resize-handle').forEach(handle => {
-        handle.addEventListener('pointerdown', (e) => {
+    let resizingEdge = null, rsM = { x: 0, y: 0 }, rsS = { w: 0, h: 0 };
+    document.querySelectorAll('.resize-handle').forEach(h => {
+        h.addEventListener('pointerdown', (e) => {
             e.stopPropagation();
-            resizingEdge = handle.dataset.resize;
-            resizeStartMouse = { x: e.clientX, y: e.clientY };
-            resizeStartSize = { w: state.width, h: state.height };
-            handle.setPointerCapture(e.pointerId);
+            resizingEdge = h.dataset.resize;
+            rsM = { x: e.clientX, y: e.clientY };
+            rsS = { w: state.width, h: state.height };
+            try { h.setPointerCapture(e.pointerId); } catch (err) {}
         });
-        handle.addEventListener('pointermove', (e) => {
+        h.addEventListener('pointermove', (e) => {
             if (!resizingEdge) return;
-            const dx = Math.round((e.clientX - resizeStartMouse.x) / state.zoom);
-            const dy = Math.round((e.clientY - resizeStartMouse.y) / state.zoom);
-            let newW = resizeStartSize.w, newH = resizeStartSize.h;
-            if (resizingEdge === 'right' || resizingEdge === 'corner') newW += dx;
-            if (resizingEdge === 'bottom' || resizingEdge === 'corner') newH += dy;
-            newW = Math.max(50, Math.min(2000, newW));
-            newH = Math.max(50, Math.min(2000, newH));
-            canvasStage.style.width = `${newW * state.zoom}px`;
-            canvasStage.style.height = `${newH * state.zoom}px`;
-            document.getElementById('canvas-size-label').textContent = `${newW} × ${newH} пкс`;
-            canvasStage.dataset.pendingW = newW;
-            canvasStage.dataset.pendingH = newH;
+            const dx = Math.round((e.clientX - rsM.x) / state.zoom);
+            const dy = Math.round((e.clientY - rsM.y) / state.zoom);
+            let nw = rsS.w, nh = rsS.h;
+            if (resizingEdge === 'right' || resizingEdge === 'corner') nw += dx;
+            if (resizingEdge === 'bottom' || resizingEdge === 'corner') nh += dy;
+            nw = Math.max(50, Math.min(2000, nw));
+            nh = Math.max(50, Math.min(2000, nh));
+            canvasStage.style.width = `${nw * state.zoom}px`;
+            canvasStage.style.height = `${nh * state.zoom}px`;
+            document.getElementById('canvas-size-label').textContent = `${nw} × ${nh} пкс`;
+            canvasStage.dataset.pendingW = nw;
+            canvasStage.dataset.pendingH = nh;
         });
-        handle.addEventListener('pointerup', () => {
+        h.addEventListener('pointerup', () => {
             if (!resizingEdge) return;
             const pw = parseInt(canvasStage.dataset.pendingW || state.width, 10);
             const ph = parseInt(canvasStage.dataset.pendingH || state.height, 10);
@@ -1661,98 +1606,64 @@
         else if (h < 240) { r1 = 0; g1 = x; b1 = c; }
         else if (h < 300) { r1 = x; g1 = 0; b1 = c; }
         else { r1 = c; g1 = 0; b1 = x; }
-        return {
-            r: Math.round((r1 + m) * 255),
-            g: Math.round((g1 + m) * 255),
-            b: Math.round((b1 + m) * 255)
-        };
+        return { r: Math.round((r1 + m) * 255), g: Math.round((g1 + m) * 255), b: Math.round((b1 + m) * 255) };
     }
     function rgbToHsv(r, g, b) {
         r /= 255; g /= 255; b /= 255;
-        const max = Math.max(r, g, b), min = Math.min(r, g, b);
-        const d = max - min;
+        const M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m;
         let h = 0;
-        const s = max === 0 ? 0 : d / max;
-        const v = max;
+        const s = M === 0 ? 0 : d / M;
+        const v = M;
         if (d !== 0) {
-            if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
-            else if (max === g) h = ((b - r) / d + 2) * 60;
+            if (M === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+            else if (M === g) h = ((b - r) / d + 2) * 60;
             else h = ((r - g) / d + 4) * 60;
         }
         return { h, s, v };
     }
 
-    const CW_SIZE = 210;
-    const CW_CENTER = CW_SIZE / 2;
-    const OUTER_R = 98;
-    const INNER_R = 76;
-    const SQ_HALF = Math.floor(INNER_R * 0.68);
+    const CW = 210, CC = CW / 2, OUT = 98, IN = 76, SQ = Math.floor(IN * 0.68);
 
     function drawColorWheel() {
-        cwCtx.clearRect(0, 0, CW_SIZE, CW_SIZE);
-        for (let deg = 0; deg < 360; deg++) {
-            const startAngle = (deg - 0.8) * Math.PI / 180;
-            const endAngle = (deg + 0.8) * Math.PI / 180;
+        cwCtx.clearRect(0, 0, CW, CW);
+        for (let d = 0; d < 360; d++) {
+            const a1 = (d - 0.8) * Math.PI / 180, a2 = (d + 0.8) * Math.PI / 180;
             cwCtx.beginPath();
-            cwCtx.arc(CW_CENTER, CW_CENTER, OUTER_R, startAngle, endAngle);
-            cwCtx.arc(CW_CENTER, CW_CENTER, INNER_R, endAngle, startAngle, true);
+            cwCtx.arc(CC, CC, OUT, a1, a2);
+            cwCtx.arc(CC, CC, IN, a2, a1, true);
             cwCtx.closePath();
-            cwCtx.fillStyle = `hsl(${deg}, 100%, 50%)`;
+            cwCtx.fillStyle = `hsl(${d},100%,50%)`;
             cwCtx.fill();
         }
-        cwCtx.beginPath();
-        cwCtx.arc(CW_CENTER, CW_CENTER, OUTER_R, 0, Math.PI * 2);
-        cwCtx.strokeStyle = 'rgba(20,60,105,0.45)';
-        cwCtx.lineWidth = 1.2;
-        cwCtx.stroke();
-        cwCtx.beginPath();
-        cwCtx.arc(CW_CENTER, CW_CENTER, INNER_R, 0, Math.PI * 2);
-        cwCtx.stroke();
+        cwCtx.beginPath(); cwCtx.arc(CC, CC, OUT, 0, Math.PI * 2);
+        cwCtx.strokeStyle = 'rgba(20,60,105,0.45)'; cwCtx.lineWidth = 1.2; cwCtx.stroke();
+        cwCtx.beginPath(); cwCtx.arc(CC, CC, IN, 0, Math.PI * 2); cwCtx.stroke();
 
-        const sqLeft = CW_CENTER - SQ_HALF;
-        const sqTop = CW_CENTER - SQ_HALF;
-        const sqSize = SQ_HALF * 2;
+        const L = CC - SQ, T = CC - SQ, S = SQ * 2;
         const pure = hsvToRgb(hsvState.h, 1, 1);
-        cwCtx.fillStyle = `rgb(${pure.r}, ${pure.g}, ${pure.b})`;
-        cwCtx.fillRect(sqLeft, sqTop, sqSize, sqSize);
-        const wg = cwCtx.createLinearGradient(sqLeft, 0, sqLeft + sqSize, 0);
-        wg.addColorStop(0, '#ffffff');
-        wg.addColorStop(1, 'rgba(255,255,255,0)');
-        cwCtx.fillStyle = wg;
-        cwCtx.fillRect(sqLeft, sqTop, sqSize, sqSize);
-        const bg = cwCtx.createLinearGradient(0, sqTop, 0, sqTop + sqSize);
-        bg.addColorStop(0, 'rgba(0,0,0,0)');
-        bg.addColorStop(1, '#000000');
-        cwCtx.fillStyle = bg;
-        cwCtx.fillRect(sqLeft, sqTop, sqSize, sqSize);
-        cwCtx.strokeStyle = 'rgba(255,255,255,0.85)';
-        cwCtx.lineWidth = 1.5;
-        cwCtx.strokeRect(sqLeft, sqTop, sqSize, sqSize);
+        cwCtx.fillStyle = `rgb(${pure.r},${pure.g},${pure.b})`;
+        cwCtx.fillRect(L, T, S, S);
+        const wg = cwCtx.createLinearGradient(L, 0, L + S, 0);
+        wg.addColorStop(0, '#fff'); wg.addColorStop(1, 'rgba(255,255,255,0)');
+        cwCtx.fillStyle = wg; cwCtx.fillRect(L, T, S, S);
+        const bg = cwCtx.createLinearGradient(0, T, 0, T + S);
+        bg.addColorStop(0, 'rgba(0,0,0,0)'); bg.addColorStop(1, '#000');
+        cwCtx.fillStyle = bg; cwCtx.fillRect(L, T, S, S);
+        cwCtx.strokeStyle = 'rgba(255,255,255,0.85)'; cwCtx.lineWidth = 1.5;
+        cwCtx.strokeRect(L, T, S, S);
 
-        const hueAngle = (hsvState.h - 90) * Math.PI / 180;
-        const hueMarkR = (OUTER_R + INNER_R) / 2;
-        const hx = CW_CENTER + Math.cos(hueAngle) * hueMarkR;
-        const hy = CW_CENTER + Math.sin(hueAngle) * hueMarkR;
-        cwCtx.beginPath();
-        cwCtx.arc(hx, hy, 6, 0, Math.PI * 2);
-        cwCtx.fillStyle = `hsl(${hsvState.h}, 100%, 50%)`;
-        cwCtx.fill();
-        cwCtx.strokeStyle = '#ffffff';
-        cwCtx.lineWidth = 2;
-        cwCtx.stroke();
+        const ha = (hsvState.h - 90) * Math.PI / 180, hr = (OUT + IN) / 2;
+        const hx = CC + Math.cos(ha) * hr, hy = CC + Math.sin(ha) * hr;
+        cwCtx.beginPath(); cwCtx.arc(hx, hy, 6, 0, Math.PI * 2);
+        cwCtx.fillStyle = `hsl(${hsvState.h},100%,50%)`; cwCtx.fill();
+        cwCtx.strokeStyle = '#fff'; cwCtx.lineWidth = 2; cwCtx.stroke();
 
-        const sx = sqLeft + hsvState.s * sqSize;
-        const sy = sqTop + (1 - hsvState.v) * sqSize;
+        const sx = L + hsvState.s * S, sy = T + (1 - hsvState.v) * S;
         const cur = hsvToRgb(hsvState.h, hsvState.s, hsvState.v);
-        cwCtx.beginPath();
-        cwCtx.arc(sx, sy, 6, 0, Math.PI * 2);
-        cwCtx.fillStyle = `rgb(${cur.r}, ${cur.g}, ${cur.b})`;
-        cwCtx.fill();
-        cwCtx.strokeStyle = hsvState.v > 0.5 ? '#000000' : '#ffffff';
-        cwCtx.lineWidth = 2;
-        cwCtx.stroke();
+        cwCtx.beginPath(); cwCtx.arc(sx, sy, 6, 0, Math.PI * 2);
+        cwCtx.fillStyle = `rgb(${cur.r},${cur.g},${cur.b})`; cwCtx.fill();
+        cwCtx.strokeStyle = hsvState.v > 0.5 ? '#000' : '#fff'; cwCtx.lineWidth = 2; cwCtx.stroke();
     }
-
     function updateColorIndicators() {
         document.getElementById('swatch-primary').style.backgroundColor = state.primaryColor;
         document.getElementById('swatch-secondary').style.backgroundColor = state.secondaryColor;
@@ -1761,79 +1672,62 @@
         const ti = document.getElementById('text-tool-input');
         if (ti) ti.style.color = state.primaryColor;
     }
-    function setColorFromHex(hex, asSecondary = false) {
-        const rgb = hexToRgb(hex);
-        if (!rgb) return;
-        if (asSecondary) state.secondaryColor = hex;
-        else state.primaryColor = hex;
-        updateColorIndicators();
-        syncWheelToCurrentTarget();
+    function setColorFromHex(hex, sec = false) {
+        const c = hexToRgb(hex); if (!c) return;
+        if (sec) state.secondaryColor = hex; else state.primaryColor = hex;
+        updateColorIndicators(); syncWheelToCurrentTarget();
     }
     function syncWheelToCurrentTarget() {
         const hex = cwTargetSecondary ? state.secondaryColor : state.primaryColor;
-        const rgb = hexToRgb(hex);
-        if (!rgb) return;
-        hsvState = rgbToHsv(rgb.r, rgb.g, rgb.b);
+        const c = hexToRgb(hex); if (!c) return;
+        hsvState = rgbToHsv(c.r, c.g, c.b);
         drawColorWheel();
-        updateCwFields(rgb);
-    }
-    function updateCwFields(rgb) {
-        document.getElementById('cw-hex-input').value = rgbToHex(rgb.r, rgb.g, rgb.b);
-        document.getElementById('cw-r-input').value = rgb.r;
-        document.getElementById('cw-g-input').value = rgb.g;
-        document.getElementById('cw-b-input').value = rgb.b;
+        document.getElementById('cw-hex-input').value = rgbToHex(c.r, c.g, c.b);
+        document.getElementById('cw-r-input').value = c.r;
+        document.getElementById('cw-g-input').value = c.g;
+        document.getElementById('cw-b-input').value = c.b;
     }
     function applyHsvColor() {
-        const rgb = hsvToRgb(hsvState.h, hsvState.s, hsvState.v);
-        const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
-        if (cwTargetSecondary) state.secondaryColor = hex;
-        else state.primaryColor = hex;
+        const c = hsvToRgb(hsvState.h, hsvState.s, hsvState.v);
+        const hex = rgbToHex(c.r, c.g, c.b);
+        if (cwTargetSecondary) state.secondaryColor = hex; else state.primaryColor = hex;
         updateColorIndicators();
-        updateCwFields(rgb);
+        document.getElementById('cw-hex-input').value = hex;
+        document.getElementById('cw-r-input').value = c.r;
+        document.getElementById('cw-g-input').value = c.g;
+        document.getElementById('cw-b-input').value = c.b;
         drawColorWheel();
     }
-    let cwDragging = null;
-    function handleCwPointer(e) {
-        const rect = cwCanvas.getBoundingClientRect();
-        const scale = CW_SIZE / rect.width;
-        const x = (e.clientX - rect.left) * scale;
-        const y = (e.clientY - rect.top) * scale;
-        const dx = x - CW_CENTER;
-        const dy = y - CW_CENTER;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist >= INNER_R - 6 && dist <= OUTER_R + 6) {
-            let angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
-            if (angle < 0) angle += 360;
-            hsvState.h = angle % 360;
-            applyHsvColor();
-        } else if (Math.abs(dx) <= SQ_HALF && Math.abs(dy) <= SQ_HALF) {
-            hsvState.s = Math.max(0, Math.min(1, (dx + SQ_HALF) / (SQ_HALF * 2)));
-            hsvState.v = Math.max(0, Math.min(1, 1 - (dy + SQ_HALF) / (SQ_HALF * 2)));
+    let cwDrag = false;
+    function handleCw(e) {
+        const r = cwCanvas.getBoundingClientRect();
+        const s = CW / r.width;
+        const x = (e.clientX - r.left) * s, y = (e.clientY - r.top) * s;
+        const dx = x - CC, dy = y - CC, dist = Math.hypot(dx, dy);
+        if (dist >= IN - 6 && dist <= OUT + 6) {
+            let ang = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+            if (ang < 0) ang += 360;
+            hsvState.h = ang % 360; applyHsvColor();
+        } else if (Math.abs(dx) <= SQ && Math.abs(dy) <= SQ) {
+            hsvState.s = Math.max(0, Math.min(1, (dx + SQ) / (SQ * 2)));
+            hsvState.v = Math.max(0, Math.min(1, 1 - (dy + SQ) / (SQ * 2)));
             applyHsvColor();
         }
     }
-    cwCanvas.addEventListener('pointerdown', (e) => {
-        cwDragging = true;
-        cwCanvas.setPointerCapture(e.pointerId);
-        handleCwPointer(e);
-        sfx.playGlassClick();
-    });
-    cwCanvas.addEventListener('pointermove', (e) => { if (cwDragging) handleCwPointer(e); });
-    cwCanvas.addEventListener('pointerup', () => { cwDragging = null; });
+    cwCanvas.addEventListener('pointerdown', (e) => { cwDrag = true; try { cwCanvas.setPointerCapture(e.pointerId); } catch (err) {} handleCw(e); sfx.playGlassClick(); });
+    cwCanvas.addEventListener('pointermove', (e) => { if (cwDrag) handleCw(e); });
+    cwCanvas.addEventListener('pointerup', () => { cwDrag = false; });
     ['cw-hex-input', 'cw-r-input', 'cw-g-input', 'cw-b-input'].forEach(id => {
         document.getElementById(id).addEventListener('change', () => {
-            let rgb = null;
-            if (id === 'cw-hex-input') rgb = hexToRgb(document.getElementById('cw-hex-input').value);
+            let c = null;
+            if (id === 'cw-hex-input') c = hexToRgb(document.getElementById('cw-hex-input').value);
             else {
                 const r = parseInt(document.getElementById('cw-r-input').value, 10) || 0;
                 const g = parseInt(document.getElementById('cw-g-input').value, 10) || 0;
                 const b = parseInt(document.getElementById('cw-b-input').value, 10) || 0;
-                rgb = { r, g, b };
+                c = { r, g, b };
             }
-            if (rgb) {
-                hsvState = rgbToHsv(rgb.r, rgb.g, rgb.b);
-                applyHsvColor();
-            }
+            if (c) { hsvState = rgbToHsv(c.r, c.g, c.b); applyHsvColor(); }
         });
     });
     document.getElementById('cw-target-primary').addEventListener('click', () => {
@@ -1848,10 +1742,7 @@
         document.getElementById('cw-target-primary').classList.remove('active');
         syncWheelToCurrentTarget();
     });
-    function openColorWheel() {
-        cwPopover.classList.add('open');
-        syncWheelToCurrentTarget();
-    }
+    function openColorWheel() { cwPopover.classList.add('open'); syncWheelToCurrentTarget(); }
     function closeColorWheel() { cwPopover.classList.remove('open'); }
     document.getElementById('custom-color-btn').addEventListener('click', openColorWheel);
     document.getElementById('swatch-primary').addEventListener('click', openColorWheel);
@@ -1869,104 +1760,67 @@
         const cell = document.createElement('button');
         cell.className = 'color-cell';
         cell.style.backgroundColor = hex;
-        cell.title = `Цвет ${hex} (ЛКМ — основной, ПКМ — фоновый)`;
+        cell.title = `${hex} (ЛКМ — основной, ПКМ — фоновый)`;
         cell.addEventListener('click', () => { setColorFromHex(hex, false); sfx.playGlassClick(); });
-        cell.addEventListener('contextmenu', (e) => {
-            e.preventDefault();
-            setColorFromHex(hex, true);
-            sfx.playGlassClick();
-        });
+        cell.addEventListener('contextmenu', (e) => { e.preventDefault(); setColorFromHex(hex, true); sfx.playGlassClick(); });
         swatchesGrid.appendChild(cell);
     });
     document.getElementById('swap-colors-btn').addEventListener('click', () => {
         const t = state.primaryColor;
         state.primaryColor = state.secondaryColor;
         state.secondaryColor = t;
-        updateColorIndicators();
-        syncWheelToCurrentTarget();
-        sfx.playGlassClick();
+        updateColorIndicators(); syncWheelToCurrentTarget(); sfx.playGlassClick();
     });
 
-    // ======================= ОПЦИИ ИНСТРУМЕНТОВ =======================
+    // ======================= ОПЦИИ ИНСТРУМЕНТА =======================
     const toolOptionsBox = document.getElementById('tool-options-box');
     function renderToolOptions() {
         toolOptionsBox.innerHTML = '';
         const tool = state.tool;
         if (['pencil', 'brush', 'eraser', 'line', 'rect', 'ellipse', 'roundrect'].includes(tool)) {
-            const label = document.createElement('div');
-            label.className = 'option-label';
-            label.textContent = 'Размер';
-            toolOptionsBox.appendChild(label);
-
-            const previewWrap = document.createElement('div');
-            previewWrap.className = 'size-preview-bubble';
-            const dot = document.createElement('div');
-            dot.className = 'size-preview-dot';
-            previewWrap.appendChild(dot);
-            toolOptionsBox.appendChild(previewWrap);
-
-            const slider = document.createElement('input');
-            slider.type = 'range';
-            slider.className = 'aero-range';
-            slider.min = '1';
-            slider.max = tool === 'eraser' ? '60' : '50';
-            let currentSize = state.brushSize;
-            if (tool === 'pencil') currentSize = state.pencilSize;
-            if (tool === 'eraser') currentSize = state.eraserSize;
-            if (['line', 'rect', 'ellipse', 'roundrect'].includes(tool)) currentSize = state.shapeThickness;
-            slider.value = currentSize;
-
-            function updatePreview(v) {
+            const lab = document.createElement('div'); lab.className = 'option-label'; lab.textContent = 'Размер'; toolOptionsBox.appendChild(lab);
+            const pw = document.createElement('div'); pw.className = 'size-preview-bubble';
+            const dot = document.createElement('div'); dot.className = 'size-preview-dot';
+            pw.appendChild(dot); toolOptionsBox.appendChild(pw);
+            const sl = document.createElement('input');
+            sl.type = 'range'; sl.className = 'aero-range'; sl.min = '1'; sl.max = tool === 'eraser' ? '60' : '50';
+            let cs = state.brushSize;
+            if (tool === 'pencil') cs = state.pencilSize;
+            if (tool === 'eraser') cs = state.eraserSize;
+            if (['line', 'rect', 'ellipse', 'roundrect'].includes(tool)) cs = state.shapeThickness;
+            sl.value = cs;
+            function up(v) {
                 const d = Math.max(2, v);
-                dot.style.width = d + 'px';
-                dot.style.height = d + 'px';
-                dot.style.backgroundColor = tool === 'eraser' ? '#cccccc' : state.primaryColor;
+                dot.style.width = d + 'px'; dot.style.height = d + 'px';
+                dot.style.backgroundColor = tool === 'eraser' ? '#ccc' : state.primaryColor;
             }
-            updatePreview(currentSize);
-            slider.addEventListener('input', (e) => {
+            up(cs);
+            sl.addEventListener('input', (e) => {
                 const v = parseInt(e.target.value, 10);
                 if (tool === 'pencil') state.pencilSize = v;
                 else if (tool === 'eraser') state.eraserSize = v;
                 else if (tool === 'brush') state.brushSize = v;
                 else state.shapeThickness = v;
-                updatePreview(v);
+                up(v);
             });
-            toolOptionsBox.appendChild(slider);
+            toolOptionsBox.appendChild(sl);
         }
         if (tool === 'spray') {
-            const label = document.createElement('div');
-            label.className = 'option-label';
-            label.textContent = 'Радиус';
-            toolOptionsBox.appendChild(label);
-            const slider = document.createElement('input');
-            slider.type = 'range';
-            slider.className = 'aero-range';
-            slider.min = '4';
-            slider.max = '50';
-            slider.value = state.sprayRadius;
-            slider.addEventListener('input', (e) => {
-                state.sprayRadius = parseInt(e.target.value, 10);
-            });
-            toolOptionsBox.appendChild(slider);
+            const lab = document.createElement('div'); lab.className = 'option-label'; lab.textContent = 'Радиус'; toolOptionsBox.appendChild(lab);
+            const sl = document.createElement('input');
+            sl.type = 'range'; sl.className = 'aero-range'; sl.min = '4'; sl.max = '50'; sl.value = state.sprayRadius;
+            sl.addEventListener('input', (e) => { state.sprayRadius = parseInt(e.target.value, 10); });
+            toolOptionsBox.appendChild(sl);
         }
         if (['rect', 'ellipse', 'roundrect'].includes(tool)) {
-            const label = document.createElement('div');
-            label.className = 'option-label';
-            label.textContent = 'Заливка';
-            toolOptionsBox.appendChild(label);
-            const row = document.createElement('div');
-            row.className = 'fill-mode-row';
-            [['outline', '▢'], ['both', '◪'], ['fill', '■']].forEach(([mode, glyph]) => {
-                const btn = document.createElement('button');
-                btn.className = 'fill-mode-btn' + (state.fillMode === mode ? ' selected' : '');
-                btn.title = mode === 'outline' ? 'Только контур' : mode === 'both' ? 'Контур и заливка' : 'Только заливка';
-                btn.innerHTML = `<span style="font-size:14px;line-height:1;">${glyph}</span>`;
-                btn.addEventListener('click', () => {
-                    state.fillMode = mode;
-                    renderToolOptions();
-                    sfx.playGlassClick();
-                });
-                row.appendChild(btn);
+            const lab = document.createElement('div'); lab.className = 'option-label'; lab.textContent = 'Заливка'; toolOptionsBox.appendChild(lab);
+            const row = document.createElement('div'); row.className = 'fill-mode-row';
+            [['outline', '▢'], ['both', '◪'], ['fill', '■']].forEach(([m, g]) => {
+                const b = document.createElement('button');
+                b.className = 'fill-mode-btn' + (state.fillMode === m ? ' selected' : '');
+                b.innerHTML = `<span style="font-size:14px;line-height:1;">${g}</span>`;
+                b.addEventListener('click', () => { state.fillMode = m; renderToolOptions(); sfx.playGlassClick(); });
+                row.appendChild(b);
             });
             toolOptionsBox.appendChild(row);
         }
@@ -1974,203 +1828,148 @@
     function selectTool(tool) {
         commitTextOverlay();
         state.tool = tool;
-        document.querySelectorAll('.tool-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.tool === tool);
-        });
+        document.querySelectorAll('.tool-btn').forEach(b => b.classList.toggle('active', b.dataset.tool === tool));
         document.getElementById('status-hint').textContent = toolDescriptions[tool] || '';
-        const isText = tool === 'text';
-        document.getElementById('text-ribbon-controls').style.display = isText ? 'flex' : 'none';
-        renderToolOptions();
-        sfx.playGlassClick();
+        document.getElementById('text-ribbon-controls').style.display = tool === 'text' ? 'flex' : 'none';
+        renderToolOptions(); sfx.playGlassClick();
     }
-    document.querySelectorAll('.tool-btn').forEach(btn => {
-        btn.addEventListener('click', () => selectTool(btn.dataset.tool));
-    });
+    document.querySelectorAll('.tool-btn').forEach(b => b.addEventListener('click', () => selectTool(b.dataset.tool)));
 
     // ======================= РИСОВАНИЕ =======================
-    function getCanvasCoords(e) {
-        const rect = layersStack.getBoundingClientRect();
-        return {
-            x: (e.clientX - rect.left) / state.zoom,
-            y: (e.clientY - rect.top) / state.zoom
-        };
+    function getCanvasCoordsFromClient(clientX, clientY) {
+        const r = layersStackEl.getBoundingClientRect();
+        return { x: (clientX - r.left) / state.zoom, y: (clientY - r.top) / state.zoom };
     }
-    // Чтение нажима: pointerType pen/eraser — используем реальное pressure (0..1),
-    // для мыши давление всегда 0.5. Если pressureEnabled=false — 1.
-    function getPressure(e) {
+    function getPressureFromEvent(e) {
         if (!state.pressureEnabled) return 1;
+        const p = (typeof e.pressure === 'number') ? e.pressure : 0.5;
         if (e.pointerType === 'pen' || e.pointerType === 'touch') {
-            // pressure может быть 0 в самом начале — тогда берём 0.5
-            return (typeof e.pressure === 'number' && e.pressure > 0) ? e.pressure : 0.5;
+            return p > 0 ? Math.min(1, Math.max(0, p)) : 0.5;
         }
         return 0.5;
     }
 
-    // ---- КАРАНДАШ: жёсткий пиксельный штрих ----
-    function pencilDot(ctx, x, y, size, color) {
-        const s = Math.max(1, Math.round(size));
-        const half = s / 2;
+    // --- Карандаш: жёсткий, давление не влияет на толщину ---
+    function pencilDot(ctx, x, y, s, color) {
+        const sz = Math.max(1, Math.round(s)), h = sz / 2;
         ctx.fillStyle = color;
-        if (s <= 2) {
-            ctx.fillRect(Math.round(x - half), Math.round(y - half), s, s);
-        } else {
-            ctx.beginPath();
-            ctx.arc(Math.round(x), Math.round(y), half, 0, Math.PI * 2);
-            ctx.fill();
-        }
+        if (sz <= 2) ctx.fillRect(Math.round(x - h), Math.round(y - h), sz, sz);
+        else { ctx.beginPath(); ctx.arc(Math.round(x), Math.round(y), h, 0, Math.PI * 2); ctx.fill(); }
     }
-    function pencilLine(ctx, x0, y0, x1, y1, size, color) {
-        const dx = x1 - x0, dy = y1 - y0;
-        const dist = Math.hypot(dx, dy);
-        const step = Math.max(0.7, Math.min(size * 0.5, 1.5));
-        const steps = Math.max(1, Math.ceil(dist / step));
-        for (let i = 0; i <= steps; i++) {
-            const t = i / steps;
-            pencilDot(ctx, x0 + dx * t, y0 + dy * t, size, color);
+    function pencilLine(ctx, x0, y0, x1, y1, s, c) {
+        const dx = x1 - x0, dy = y1 - y0, dist = Math.hypot(dx, dy);
+        const step = Math.max(0.7, Math.min(s * 0.5, 1.5));
+        const n = Math.max(1, Math.ceil(dist / step));
+        for (let i = 0; i <= n; i++) {
+            const t = i / n;
+            pencilDot(ctx, x0 + dx * t, y0 + dy * t, s, c);
         }
     }
 
-    // ---- КИСТЬ: мягкая, с нажимом, сглаженная (квадратичная кривая) ----
+    // --- Кисть: мягкая, давление влияет ---
     function brushStamp(ctx, x, y, radius, color, pressure) {
-        // Радиус = база * (0.25 + pressure*0.75)
         const r = Math.max(0.5, radius * (0.25 + pressure * 0.75));
-        const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
-        grad.addColorStop(0, color);
-        grad.addColorStop(0.55, color);
-        grad.addColorStop(1, hexToRgba(color, 0));
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, color);
+        g.addColorStop(0.55, color);
+        g.addColorStop(1, hexToRgba(color, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     }
-    let brushPoints = [];
-    function brushStart(ctx, x, y, size, color, pressure) {
-        brushPoints = [{ x, y, p: pressure }];
-        brushStamp(ctx, x, y, size / 2, color, pressure);
+    let brushPts = [];
+    function brushStart(ctx, x, y, size, color, p) {
+        brushPts = [{ x, y, p }];
+        brushStamp(ctx, x, y, size / 2, color, p);
     }
-    function brushMove(ctx, x, y, size, color, pressure) {
-        brushPoints.push({ x, y, p: pressure });
-        const n = brushPoints.length;
-        if (n < 3) {
-            brushStamp(ctx, x, y, size / 2, color, pressure);
-            return;
-        }
-        const p0 = brushPoints[n - 3];
-        const p1 = brushPoints[n - 2];
-        const p2 = brushPoints[n - 1];
-        const mid1 = { x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2 };
-        const mid2 = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
-        const steps = Math.max(6, Math.ceil(Math.hypot(mid2.x - mid1.x, mid2.y - mid1.y) / 1.2));
+    function brushMove(ctx, x, y, size, color, p) {
+        brushPts.push({ x, y, p });
+        const n = brushPts.length;
+        if (n < 3) { brushStamp(ctx, x, y, size / 2, color, p); return; }
+        const a = brushPts[n - 3], b = brushPts[n - 2], c = brushPts[n - 1];
+        const m1 = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        const m2 = { x: (b.x + c.x) / 2, y: (b.y + c.y) / 2 };
+        const steps = Math.max(6, Math.ceil(Math.hypot(m2.x - m1.x, m2.y - m1.y) / 1.2));
         for (let i = 0; i <= steps; i++) {
-            const t = i / steps;
-            const mt = 1 - t;
-            const bx = mt * mt * mid1.x + 2 * mt * t * p1.x + t * t * mid2.x;
-            const by = mt * mt * mid1.y + 2 * mt * t * p1.y + t * t * mid2.y;
-            const bp = p1.p + (p2.p - p1.p) * t;
+            const t = i / steps, mt = 1 - t;
+            const bx = mt * mt * m1.x + 2 * mt * t * b.x + t * t * m2.x;
+            const by = mt * mt * m1.y + 2 * mt * t * b.y + t * t * m2.y;
+            const bp = b.p + (c.p - b.p) * t;
             brushStamp(ctx, bx, by, size / 2, color, bp);
         }
     }
-    function brushEnd() { brushPoints = []; }
+    function brushEnd() { brushPts = []; }
 
-    // ---- Аэрозоль ----
-    function sprayAt(ctx, x, y, radius, color) {
-        const count = Math.max(8, Math.floor(radius * 1.2));
-        for (let i = 0; i < count; i++) {
-            const ang = Math.random() * Math.PI * 2;
-            const rad = Math.random() * radius;
-            const px = x + Math.cos(ang) * rad;
-            const py = y + Math.sin(ang) * rad;
+    function sprayAt(ctx, x, y, r, color) {
+        const n = Math.max(8, Math.floor(r * 1.2));
+        for (let i = 0; i < n; i++) {
+            const a = Math.random() * Math.PI * 2, d = Math.random() * r;
             ctx.fillStyle = color;
-            ctx.fillRect(px, py, 1.2, 1.2);
+            ctx.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d, 1.2, 1.2);
         }
     }
-    // ---- Ластик ----
-    function eraseAt(ctx, x, y, size) {
-        const r = Math.max(0.5, size / 2);
+    function eraseAt(ctx, x, y, s) {
+        const r = Math.max(0.5, s / 2);
         ctx.save();
         ctx.globalCompositeOperation = 'destination-out';
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0,0,0,1)';
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0,0,0,1)'; ctx.fill();
         ctx.restore();
     }
-    function eraseLine(ctx, x0, y0, x1, y1, size) {
-        const dx = x1 - x0, dy = y1 - y0;
-        const dist = Math.hypot(dx, dy);
-        const steps = Math.max(1, Math.ceil(dist / Math.max(1, size * 0.4)));
-        for (let i = 0; i <= steps; i++) {
-            const t = i / steps;
-            eraseAt(ctx, x0 + dx * t, y0 + dy * t, size);
+    function eraseLine(ctx, x0, y0, x1, y1, s) {
+        const dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy);
+        const n = Math.max(1, Math.ceil(d / Math.max(1, s * 0.4)));
+        for (let i = 0; i <= n; i++) {
+            const t = i / n;
+            eraseAt(ctx, x0 + dx * t, y0 + dy * t, s);
         }
     }
-    // ---- Заливка ----
-    function floodFill(ctx, x, y, fillColorHex) {
+    function floodFill(ctx, x, y, hex) {
         const w = ctx.canvas.width, h = ctx.canvas.height;
         x = Math.floor(x); y = Math.floor(y);
         if (x < 0 || y < 0 || x >= w || y >= h) return;
-        const imgData = ctx.getImageData(0, 0, w, h);
-        const data = imgData.data;
-        const fillRgb = hexToRgb(fillColorHex);
-        if (!fillRgb) return;
-        const idx = (y * w + x) * 4;
-        const target = [data[idx], data[idx + 1], data[idx + 2], data[idx + 3]];
-        const fill = [fillRgb.r, fillRgb.g, fillRgb.b, 255];
-        if (target[0] === fill[0] && target[1] === fill[1] && target[2] === fill[2] && target[3] === fill[3]) return;
-        const tolerance = 24;
-        const stack = [[x, y]];
-        const visited = new Uint8Array(w * h);
-        function matches(i) {
-            return Math.abs(data[i] - target[0]) <= tolerance &&
-                   Math.abs(data[i + 1] - target[1]) <= tolerance &&
-                   Math.abs(data[i + 2] - target[2]) <= tolerance &&
-                   Math.abs(data[i + 3] - target[3]) <= tolerance;
+        const img = ctx.getImageData(0, 0, w, h), d = img.data;
+        const c = hexToRgb(hex); if (!c) return;
+        const i0 = (y * w + x) * 4;
+        const t = [d[i0], d[i0 + 1], d[i0 + 2], d[i0 + 3]];
+        const f = [c.r, c.g, c.b, 255];
+        if (t[0] === f[0] && t[1] === f[1] && t[2] === f[2] && t[3] === f[3]) return;
+        const tol = 24, stack = [[x, y]], vis = new Uint8Array(w * h);
+        function m(i) {
+            return Math.abs(d[i] - t[0]) <= tol && Math.abs(d[i + 1] - t[1]) <= tol &&
+                   Math.abs(d[i + 2] - t[2]) <= tol && Math.abs(d[i + 3] - t[3]) <= tol;
         }
         while (stack.length) {
             const [cx, cy] = stack.pop();
             if (cx < 0 || cy < 0 || cx >= w || cy >= h) continue;
             const p = cy * w + cx;
-            if (visited[p]) continue;
-            visited[p] = 1;
+            if (vis[p]) continue;
+            vis[p] = 1;
             const i = p * 4;
-            if (!matches(i)) continue;
-            data[i] = fill[0]; data[i + 1] = fill[1]; data[i + 2] = fill[2]; data[i + 3] = fill[3];
+            if (!m(i)) continue;
+            d[i] = f[0]; d[i + 1] = f[1]; d[i + 2] = f[2]; d[i + 3] = f[3];
             stack.push([cx + 1, cy], [cx - 1, cy], [cx, cy + 1], [cx, cy - 1]);
         }
-        ctx.putImageData(imgData, 0, 0);
+        ctx.putImageData(img, 0, 0);
     }
-    // ---- Фигуры ----
-    function drawShape(ctx, tool, x0, y0, x1, y1, color, fillColor, thickness, fillMode, shift) {
+    function drawShape(ctx, tool, x0, y0, x1, y1, color, fillColor, t, fm, shift) {
         let w = x1 - x0, h = y1 - y0;
-        if (shift) {
-            const m = Math.max(Math.abs(w), Math.abs(h));
-            w = Math.sign(w || 1) * m;
-            h = Math.sign(h || 1) * m;
-        }
+        if (shift) { const m = Math.max(Math.abs(w), Math.abs(h)); w = Math.sign(w || 1) * m; h = Math.sign(h || 1) * m; }
         ctx.save();
-        ctx.strokeStyle = color;
-        ctx.fillStyle = fillColor;
-        ctx.lineWidth = thickness;
-        ctx.lineJoin = 'round';
-        ctx.lineCap = 'round';
+        ctx.strokeStyle = color; ctx.fillStyle = fillColor;
+        ctx.lineWidth = t; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
         if (tool === 'line') {
             let ex = x0 + w, ey = y0 + h;
             if (shift) {
-                const ang = Math.atan2(h, w);
-                const snapped = Math.round(ang / (Math.PI / 4)) * (Math.PI / 4);
+                const ang = Math.atan2(h, w), sn = Math.round(ang / (Math.PI / 4)) * (Math.PI / 4);
                 const len = Math.hypot(w, h);
-                ex = x0 + Math.cos(snapped) * len;
-                ey = y0 + Math.sin(snapped) * len;
+                ex = x0 + Math.cos(sn) * len; ey = y0 + Math.sin(sn) * len;
             }
-            ctx.beginPath();
-            ctx.moveTo(x0, y0);
-            ctx.lineTo(ex, ey);
-            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(ex, ey); ctx.stroke();
         } else if (tool === 'rect') {
             const rx = Math.min(x0, x0 + w), ry = Math.min(y0, y0 + h);
             const rw = Math.abs(w), rh = Math.abs(h);
-            if (fillMode === 'fill' || fillMode === 'both') ctx.fillRect(rx, ry, rw, rh);
-            if (fillMode === 'outline' || fillMode === 'both') ctx.strokeRect(rx, ry, rw, rh);
+            if (fm === 'fill' || fm === 'both') ctx.fillRect(rx, ry, rw, rh);
+            if (fm === 'outline' || fm === 'both') ctx.strokeRect(rx, ry, rw, rh);
         } else if (tool === 'roundrect') {
             const rx = Math.min(x0, x0 + w), ry = Math.min(y0, y0 + h);
             const rw = Math.abs(w), rh = Math.abs(h);
@@ -2189,141 +1988,123 @@
                 ctx.quadraticCurveTo(rx, ry, rx + rad, ry);
                 ctx.closePath();
             }
-            if (fillMode === 'fill' || fillMode === 'both') ctx.fill();
-            if (fillMode === 'outline' || fillMode === 'both') ctx.stroke();
+            if (fm === 'fill' || fm === 'both') ctx.fill();
+            if (fm === 'outline' || fm === 'both') ctx.stroke();
         } else if (tool === 'ellipse') {
             const cx = x0 + w / 2, cy = y0 + h / 2;
             const rx = Math.abs(w / 2), ry = Math.abs(h / 2);
             ctx.beginPath();
             ctx.ellipse(cx, cy, Math.max(0.5, rx), Math.max(0.5, ry), 0, 0, Math.PI * 2);
-            if (fillMode === 'fill' || fillMode === 'both') ctx.fill();
-            if (fillMode === 'outline' || fillMode === 'both') ctx.stroke();
+            if (fm === 'fill' || fm === 'both') ctx.fill();
+            if (fm === 'outline' || fm === 'both') ctx.stroke();
         }
         ctx.restore();
     }
-    function drawBubbleStamp(ctx, x, y, radius, primary, secondary) {
-        const grad = ctx.createRadialGradient(x - radius * 0.3, y - radius * 0.3, radius * 0.1, x, y, radius);
-        grad.addColorStop(0, 'rgba(255,255,255,0.1)');
-        grad.addColorStop(0.6, 'rgba(160,230,255,0.25)');
-        grad.addColorStop(0.85, 'rgba(255,160,220,0.35)');
-        grad.addColorStop(1, secondary);
+    function drawBubbleStamp(ctx, x, y, r, pc, sc) {
+        const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+        g.addColorStop(0, 'rgba(255,255,255,0.1)');
+        g.addColorStop(0.6, 'rgba(160,230,255,0.25)');
+        g.addColorStop(0.85, 'rgba(255,160,220,0.35)');
+        g.addColorStop(1, sc);
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = g; ctx.fill();
+        ctx.lineWidth = Math.max(1, r * 0.05);
+        ctx.strokeStyle = pc; ctx.stroke();
         ctx.beginPath();
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.lineWidth = Math.max(1, radius * 0.05);
-        ctx.strokeStyle = primary;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.ellipse(x - radius * 0.35, y - radius * 0.35, radius * 0.3, radius * 0.15, -Math.PI / 4, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,255,255,0.85)';
-        ctx.fill();
+        ctx.ellipse(x - r * 0.35, y - r * 0.35, r * 0.3, r * 0.15, -Math.PI / 4, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fill();
     }
-    function drawStarStamp(ctx, x, y, radius, color, fillColor, thickness) {
-        const spikes = 5;
-        const outerR = radius, innerR = radius * 0.45;
+    function drawStarStamp(ctx, x, y, r, color, fill, t) {
         ctx.beginPath();
-        for (let i = 0; i < spikes * 2; i++) {
-            const r = i % 2 === 0 ? outerR : innerR;
-            const ang = (i * Math.PI) / spikes - Math.PI / 2;
-            const px = x + Math.cos(ang) * r, py = y + Math.sin(ang) * r;
-            if (i === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
+        for (let i = 0; i < 10; i++) {
+            const rr = i % 2 === 0 ? r : r * 0.45;
+            const a = (i * Math.PI) / 5 - Math.PI / 2;
+            const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
         }
         ctx.closePath();
-        ctx.fillStyle = fillColor;
-        ctx.fill();
-        ctx.lineWidth = thickness;
-        ctx.strokeStyle = color;
-        ctx.stroke();
+        ctx.fillStyle = fill; ctx.fill();
+        ctx.lineWidth = t; ctx.strokeStyle = color; ctx.stroke();
     }
 
-    // ======================= ОБРАБОТЧИКИ ХОЛСТА =======================
-    layersStack.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0 && e.button !== 2) return;
+    // ======================= ОБРАБОТЧИКИ ПЛАНШЕТА =======================
+    let activePointerId = null;
+
+    function beginStroke(e) {
+        if (activePointerId !== null) return;
+        if (e.button !== 0 && e.button !== 2 && e.button !== -1) return;
+        const button = e.button === -1 ? 0 : e.button;
         const layer = getActiveLayer();
         if (!layer || !layer.visible) return;
+
+        activePointerId = e.pointerId;
         state.isDrawing = true;
-        state.isPointerDown = true;
-        state.activeButton = e.button;
-        const pos = getCanvasCoords(e);
+        state.activeButton = button;
+        const pos = getCanvasCoordsFromClient(e.clientX, e.clientY);
         state.startX = pos.x; state.startY = pos.y;
         state.lastX = pos.x; state.lastY = pos.y;
-        state.lastPressure = getPressure(e);
-        const color = e.button === 2 ? state.secondaryColor : state.primaryColor;
+        state.lastPressure = getPressureFromEvent(e);
+
+        const color = button === 2 ? state.secondaryColor : state.primaryColor;
         const ctx = getActiveCtx();
-        // Обновляем индикатор нажима сразу
+
         if (e.pointerType === 'pen') {
             document.getElementById('pressure-readout').textContent = `Перо: ${Math.round((e.pressure || 0) * 100)}%`;
         }
 
         if (state.tool === 'picker') {
-            const composed = composeAllLayersToCanvas(false);
-            const cctx = composed.getContext('2d');
+            const comp = composeAllLayersToCanvas(false);
+            const cx = comp.getContext('2d');
             const px = Math.floor(pos.x), py = Math.floor(pos.y);
             if (px >= 0 && py >= 0 && px < state.width && py < state.height) {
-                const d = cctx.getImageData(px, py, 1, 1).data;
+                const d = cx.getImageData(px, py, 1, 1).data;
                 if (d[3] > 0) {
                     const hex = rgbToHex(d[0], d[1], d[2]);
-                    if (e.button === 2) state.secondaryColor = hex;
-                    else state.primaryColor = hex;
-                    updateColorIndicators();
-                    syncWheelToCurrentTarget();
+                    if (button === 2) state.secondaryColor = hex; else state.primaryColor = hex;
+                    updateColorIndicators(); syncWheelToCurrentTarget();
                 }
             }
-            state.isDrawing = false; state.isPointerDown = false;
-            return;
+            activePointerId = null; state.isDrawing = false; return;
         }
         if (state.tool === 'fill') {
             floodFill(ctx, pos.x, pos.y, color);
             syncLayersDOM(); pushHistory();
-            state.isDrawing = false; state.isPointerDown = false;
-            return;
+            activePointerId = null; state.isDrawing = false; return;
         }
         if (state.tool === 'text') {
             openTextOverlay(pos.x, pos.y);
-            state.isDrawing = false; state.isPointerDown = false;
-            return;
+            activePointerId = null; state.isDrawing = false; return;
         }
         if (state.tool === 'zoom') {
-            applyZoom(e.button === 2 ? state.zoom - 1 : state.zoom + 1);
-            state.isDrawing = false; state.isPointerDown = false;
-            return;
+            applyZoom(button === 2 ? state.zoom - 1 : state.zoom + 1);
+            activePointerId = null; state.isDrawing = false; return;
         }
-        if (state.tool === 'pencil') {
-            pencilLine(ctx, pos.x, pos.y, pos.x, pos.y, state.pencilSize, color);
-        }
-        if (state.tool === 'brush') {
-            brushStart(ctx, pos.x, pos.y, state.brushSize, color, state.lastPressure);
-        }
-        if (state.tool === 'eraser') {
-            eraseAt(ctx, pos.x, pos.y, state.eraserSize);
-        }
-        if (state.tool === 'spray') {
+        if (state.tool === 'pencil') pencilLine(ctx, pos.x, pos.y, pos.x, pos.y, state.pencilSize, color);
+        else if (state.tool === 'brush') brushStart(ctx, pos.x, pos.y, state.brushSize, color, state.lastPressure);
+        else if (state.tool === 'eraser') eraseAt(ctx, pos.x, pos.y, state.eraserSize);
+        else if (state.tool === 'spray') {
             sprayAt(ctx, pos.x, pos.y, state.sprayRadius, color);
             state.sprayTimer = setInterval(() => {
                 if (!state.isDrawing) { clearInterval(state.sprayTimer); return; }
                 sprayAt(ctx, state.lastX, state.lastY, state.sprayRadius, color);
             }, 40);
-        }
-        if (state.tool === 'bubble') {
+        } else if (state.tool === 'bubble') {
             drawBubbleStamp(ctx, pos.x, pos.y, state.brushSize * 4 + 10, color, state.secondaryColor);
             syncLayersDOM(); pushHistory();
-            state.isDrawing = false; state.isPointerDown = false;
-            return;
-        }
-        if (state.tool === 'star') {
+            activePointerId = null; state.isDrawing = false; return;
+        } else if (state.tool === 'star') {
             drawStarStamp(ctx, pos.x, pos.y, state.brushSize * 4 + 10, color, state.secondaryColor, 2);
             syncLayersDOM(); pushHistory();
-            state.isDrawing = false; state.isPointerDown = false;
-            return;
+            activePointerId = null; state.isDrawing = false; return;
         }
-        try { layersStack.setPointerCapture(e.pointerId); } catch (err) {}
-    });
 
-    function processMoveEvent(ev, ctx, color) {
-        const pos = getCanvasCoords(ev);
-        const pressure = getPressure(ev);
+        state.strokeDirty = true;
+        try { layersStackEl.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+
+    function processPoint(ev, ctx, color) {
+        const pos = getCanvasCoordsFromClient(ev.clientX, ev.clientY);
+        const p = getPressureFromEvent(ev);
         if (ev.pointerType === 'pen') {
             document.getElementById('pressure-readout').textContent = `Перо: ${Math.round((ev.pressure || 0) * 100)}%`;
         }
@@ -2331,9 +2112,9 @@
             pencilLine(ctx, state.lastX, state.lastY, pos.x, pos.y, state.pencilSize, color);
             state.lastX = pos.x; state.lastY = pos.y;
         } else if (state.tool === 'brush') {
-            brushMove(ctx, pos.x, pos.y, state.brushSize, color, pressure);
+            brushMove(ctx, pos.x, pos.y, state.brushSize, color, p);
             state.lastX = pos.x; state.lastY = pos.y;
-            state.lastPressure = pressure;
+            state.lastPressure = p;
         } else if (state.tool === 'eraser') {
             eraseLine(ctx, state.lastX, state.lastY, pos.x, pos.y, state.eraserSize);
             state.lastX = pos.x; state.lastY = pos.y;
@@ -2341,25 +2122,16 @@
             state.lastX = pos.x; state.lastY = pos.y;
         } else if (['line', 'rect', 'ellipse', 'roundrect'].includes(state.tool)) {
             pCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
-            const fillColor = state.activeButton === 2 ? state.primaryColor : state.secondaryColor;
-            drawShape(pCtx, state.tool, state.startX, state.startY, pos.x, pos.y, color, fillColor, state.shapeThickness, state.fillMode, ev.shiftKey);
+            const fc = state.activeButton === 2 ? state.primaryColor : state.secondaryColor;
+            drawShape(pCtx, state.tool, state.startX, state.startY, pos.x, pos.y, color, fc, state.shapeThickness, state.fillMode, ev.shiftKey);
         }
     }
 
-    layersStack.addEventListener('pointermove', (e) => {
-        const pos = getCanvasCoords(e);
-        document.getElementById('cursor-coords').textContent = `${Math.floor(pos.x)}, ${Math.floor(pos.y)} пкс`;
-        if (!state.isDrawing) {
-            if (e.pointerType === 'pen' && e.pressure > 0) {
-                document.getElementById('pressure-readout').textContent = `Перо: ${Math.round(e.pressure * 100)}%`;
-            }
-            return;
-        }
+    function moveStroke(e) {
+        if (!state.isDrawing || e.pointerId !== activePointerId) return;
         const ctx = getActiveCtx();
         if (!ctx) return;
         const color = state.activeButton === 2 ? state.secondaryColor : state.primaryColor;
-
-        // ВАЖНО: используем coalesced events — там каждое событие имеет своё pressure!
         let events = [e];
         if (typeof e.getCoalescedEvents === 'function') {
             try {
@@ -2367,40 +2139,44 @@
                 if (ce && ce.length) events = ce;
             } catch (err) {}
         }
-        for (let i = 0; i < events.length; i++) {
-            processMoveEvent(events[i], ctx, color);
-        }
-    });
+        for (let i = 0; i < events.length; i++) processPoint(events[i], ctx, color);
+    }
 
-    function finishDrawing(e) {
-        if (!state.isDrawing) return;
+    function endStroke(e) {
+        if (e && e.pointerId !== activePointerId) return;
+        if (!state.isDrawing) { activePointerId = null; return; }
         state.isDrawing = false;
-        state.isPointerDown = false;
+        activePointerId = null;
         if (state.sprayTimer) { clearInterval(state.sprayTimer); state.sprayTimer = null; }
         brushEnd();
         const ctx = getActiveCtx();
-        if (ctx) {
-            if (['line', 'rect', 'ellipse', 'roundrect'].includes(state.tool)) {
-                const pos = getCanvasCoords(e);
-                const color = state.activeButton === 2 ? state.secondaryColor : state.primaryColor;
-                const fillColor = state.activeButton === 2 ? state.primaryColor : state.secondaryColor;
-                drawShape(ctx, state.tool, state.startX, state.startY, pos.x, pos.y, color, fillColor, state.shapeThickness, state.fillMode, e.shiftKey);
-                pCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
-            }
+        if (ctx && ['line', 'rect', 'ellipse', 'roundrect'].includes(state.tool)) {
+            const pos = e ? getCanvasCoordsFromClient(e.clientX, e.clientY) : { x: state.lastX, y: state.lastY };
+            const color = state.activeButton === 2 ? state.secondaryColor : state.primaryColor;
+            const fc = state.activeButton === 2 ? state.primaryColor : state.secondaryColor;
+            drawShape(ctx, state.tool, state.startX, state.startY, pos.x, pos.y, color, fc, state.shapeThickness, state.fillMode, e ? e.shiftKey : false);
+            pCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
         }
         syncLayersDOM();
-        // ВАЖНО: история — ТОЛЬКО после завершения рисования
-        pushHistory();
-        if (e && e.pointerType === 'pen') {
-            document.getElementById('pressure-readout').textContent = 'Перо: Авто';
-        }
+        if (state.strokeDirty) { pushHistory(); state.strokeDirty = false; }
+        document.getElementById('pressure-readout').textContent = state.pressureEnabled ? 'Перо: Авто' : 'Перо: Откл';
     }
-    layersStack.addEventListener('pointerup', finishDrawing);
-    layersStack.addEventListener('pointercancel', finishDrawing);
-    layersStack.addEventListener('pointerleave', (e) => {
-        if (state.isDrawing) finishDrawing(e);
-    });
-    layersStack.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    // Ключевые слушатели для планшета
+    layersStackEl.addEventListener('pointerdown', (e) => {
+        beginStroke(e);
+    }, { passive: true });
+    if ('onpointerrawupdate' in window || 'PointerEvent' in window) {
+        layersStackEl.addEventListener('pointerrawupdate', moveStroke, { passive: true });
+    }
+    layersStackEl.addEventListener('pointermove', moveStroke, { passive: true });
+    layersStackEl.addEventListener('pointerup', endStroke, { passive: true });
+    layersStackEl.addEventListener('pointercancel', endStroke, { passive: true });
+    layersStackEl.addEventListener('lostpointercapture', endStroke, { passive: true });
+    layersStackEl.addEventListener('pointerleave', (e) => {
+        if (state.isDrawing && e.pointerId === activePointerId) endStroke(e);
+    }, { passive: true });
+    layersStackEl.addEventListener('contextmenu', (e) => e.preventDefault());
 
     // ======================= ТЕКСТ =======================
     const textOverlay = document.getElementById('text-tool-overlay');
@@ -2408,48 +2184,42 @@
     let textPos = { x: 0, y: 0 };
     function openTextOverlay(x, y) {
         textPos = { x, y };
-        const rect = layersStack.getBoundingClientRect();
-        const viewport = document.getElementById('canvas-viewport');
-        const viewportRect = viewport.getBoundingClientRect();
+        const r = layersStackEl.getBoundingClientRect();
+        const vp = document.getElementById('canvas-viewport');
+        const vr = vp.getBoundingClientRect();
         textOverlay.style.display = 'block';
-        textOverlay.style.left = `${rect.left - viewportRect.left + viewport.scrollLeft + x * state.zoom}px`;
-        textOverlay.style.top = `${rect.top - viewportRect.top + viewport.scrollTop + y * state.zoom}px`;
+        textOverlay.style.left = `${r.left - vr.left + vp.scrollLeft + x * state.zoom}px`;
+        textOverlay.style.top = `${r.top - vr.top + vp.scrollTop + y * state.zoom}px`;
         textInput.value = '';
         textInput.focus();
         updateTextStyle();
     }
     function updateTextStyle() {
         const fam = document.getElementById('font-family-select').value;
-        const size = document.getElementById('font-size-select').value;
+        const sz = document.getElementById('font-size-select').value;
         textInput.style.fontFamily = fam;
-        textInput.style.fontSize = size + 'px';
+        textInput.style.fontSize = sz + 'px';
         textInput.style.color = state.primaryColor;
     }
     document.getElementById('font-family-select').addEventListener('change', updateTextStyle);
     document.getElementById('font-size-select').addEventListener('change', updateTextStyle);
     function commitTextOverlay() {
         if (textOverlay.style.display !== 'block') return;
-        const text = textInput.value;
+        const txt = textInput.value;
         textOverlay.style.display = 'none';
-        if (!text.trim()) return;
-        const ctx = getActiveCtx();
-        if (!ctx) return;
+        if (!txt.trim()) return;
+        const ctx = getActiveCtx(); if (!ctx) return;
         const fam = document.getElementById('font-family-select').value;
-        const size = parseInt(document.getElementById('font-size-select').value, 10);
+        const sz = parseInt(document.getElementById('font-size-select').value, 10);
         ctx.save();
-        ctx.font = `${size}px ${fam}`;
+        ctx.font = `${sz}px ${fam}`;
         ctx.fillStyle = state.primaryColor;
         ctx.textBaseline = 'top';
-        ctx.fillText(text, textPos.x, textPos.y);
+        ctx.fillText(txt, textPos.x, textPos.y);
         ctx.restore();
-        syncLayersDOM();
-        pushHistory();
-        sfx.playGlassClick();
+        syncLayersDOM(); pushHistory(); sfx.playGlassClick();
     }
-    function cancelTextOverlay() {
-        textOverlay.style.display = 'none';
-        textInput.value = '';
-    }
+    function cancelTextOverlay() { textOverlay.style.display = 'none'; textInput.value = ''; }
     document.getElementById('text-apply-btn').addEventListener('click', commitTextOverlay);
     document.getElementById('text-cancel-btn').addEventListener('click', cancelTextOverlay);
     textInput.addEventListener('keydown', (e) => {
@@ -2459,15 +2229,15 @@
 
     // ======================= МЕНЮ / ДЕЙСТВИЯ =======================
     document.querySelectorAll('.menu-item').forEach(item => {
-        const trigger = item.querySelector('.menu-trigger');
-        trigger.addEventListener('click', (e) => {
+        const tr = item.querySelector('.menu-trigger');
+        tr.addEventListener('click', (e) => {
             e.stopPropagation();
-            const isOpen = item.classList.contains('open');
+            const open = item.classList.contains('open');
             document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('open'));
-            if (!isOpen) item.classList.add('open');
+            if (!open) item.classList.add('open');
             sfx.playGlassClick();
         });
-        trigger.addEventListener('mouseenter', () => {
+        tr.addEventListener('mouseenter', () => {
             if (document.querySelector('.menu-item.open') && !item.classList.contains('open')) {
                 document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('open'));
                 item.classList.add('open');
@@ -2477,32 +2247,29 @@
     document.addEventListener('click', () => {
         document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('open'));
     });
-    document.querySelectorAll('[data-action]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const action = btn.dataset.action;
+    document.querySelectorAll('[data-action]').forEach(b => {
+        b.addEventListener('click', () => {
+            const a = b.dataset.action;
             document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('open'));
-            handleAction(action);
+            handleAction(a);
         });
     });
-
     function handleAction(action) {
         sfx.playGlassClick();
         switch (action) {
             case 'new-canvas':
                 openAeroModal('Новый холст', `
-                    <div class="dialog-row"><label>Ширина (px):</label><input type="number" id="new-w" class="aero-input" value="${state.width}" min="32" max="2400"></div>
-                    <div class="dialog-row"><label>Высота (px):</label><input type="number" id="new-h" class="aero-input" value="${state.height}" min="32" max="2400"></div>
+                    <div class="dialog-row"><label>Ширина:</label><input type="number" id="new-w" class="aero-input" value="${state.width}" min="32" max="2400"></div>
+                    <div class="dialog-row"><label>Высота:</label><input type="number" id="new-h" class="aero-input" value="${state.height}" min="32" max="2400"></div>
                     <div class="dialog-footer">
                         <button class="ribbon-btn" id="new-cancel">Отмена</button>
                         <button class="aero-primary-btn" id="new-ok">Создать</button>
-                    </div>
-                `);
+                    </div>`);
                 document.getElementById('new-cancel').onclick = closeAeroModal;
                 document.getElementById('new-ok').onclick = () => {
                     const w = parseInt(document.getElementById('new-w').value, 10) || 760;
                     const h = parseInt(document.getElementById('new-h').value, 10) || 460;
-                    closeAeroModal();
-                    newCanvas(w, h);
+                    closeAeroModal(); newCanvas(w, h);
                 };
                 break;
             case 'open-file': document.getElementById('open-image-input').click(); break;
@@ -2530,128 +2297,98 @@
             case 'invert-colors': invertColors(); break;
             case 'edit-palette': openColorWheel(); break;
             case 'swap-colors':
-                const tmp = state.primaryColor;
+                const t = state.primaryColor;
                 state.primaryColor = state.secondaryColor;
-                state.secondaryColor = tmp;
-                updateColorIndicators();
-                syncWheelToCurrentTarget();
-                break;
+                state.secondaryColor = t;
+                updateColorIndicators(); syncWheelToCurrentTarget(); break;
             case 'layer-add': addNewLayer(); break;
             case 'layer-dup': duplicateActiveLayer(); break;
             case 'layer-merge': mergeLayerDown(); break;
             case 'layer-flatten': flattenAllLayers(); break;
             case 'about':
-                openAeroModal('О программе Aero Paint', `
-                    <div style="text-align:center; padding: 10px 0;">
-                        <div style="font-size: 28px; margin-bottom: 8px;">🎨💧</div>
+                openAeroModal('О программе', `
+                    <div style="text-align:center; padding:10px 0;">
+                        <div style="font-size:28px; margin-bottom:8px;">🎨💧</div>
                         <h3 style="margin:0 0 6px; color:#0b3b6b;">Aero Paint Pro v2009</h3>
-                        <p style="font-size:12.5px; line-height:1.5; color:#2a527c;">
-                            Frutiger Aero-редактор с поддержкой слоёв,<br>
-                            нажима пера и живых пузырей.<br><br>
-                            <em>Windows 7 Aero Glass • Web Edition</em>
-                        </p>
+                        <p style="font-size:12.5px; color:#2a527c;">Frutiger Aero-редактор<br><em>Windows 7 Aero Glass • Web Edition</em></p>
                     </div>
-                    <div class="dialog-footer">
-                        <button class="aero-primary-btn" id="about-ok">Отлично</button>
-                    </div>
-                `);
+                    <div class="dialog-footer"><button class="aero-primary-btn" id="about-ok">Отлично</button></div>`);
                 document.getElementById('about-ok').onclick = closeAeroModal;
                 break;
         }
     }
-
     function newCanvas(w, h) {
         state.layers = [];
-        const base = createLayerObject('Фон', '#ffffff');
-        base.canvas.width = w; base.canvas.height = h;
-        base.ctx.fillStyle = '#ffffff';
-        base.ctx.fillRect(0, 0, w, h);
-        state.layers.push(base);
-        state.activeLayerId = base.id;
+        const b = createLayerObject('Фон', '#ffffff');
+        b.canvas.width = w; b.canvas.height = h;
+        b.ctx.fillStyle = '#ffffff'; b.ctx.fillRect(0, 0, w, h);
+        state.layers.push(b); state.activeLayerId = b.id;
         setCanvasDimensions(w, h, false);
         state.history = []; state.redoStack = [];
-        pushHistory();
-        syncLayersDOM();
+        pushHistory(); syncLayersDOM();
         showToast('Создан новый холст');
     }
     function clearActiveLayer() {
-        const layer = getActiveLayer();
-        if (!layer) return;
-        layer.ctx.clearRect(0, 0, state.width, state.height);
-        syncLayersDOM();
-        pushHistory();
-        showToast('Слой очищен');
+        const l = getActiveLayer(); if (!l) return;
+        l.ctx.clearRect(0, 0, state.width, state.height);
+        syncLayersDOM(); pushHistory(); showToast('Слой очищен');
     }
     function flipCanvas(dir) {
-        state.layers.forEach(layer => {
-            const temp = document.createElement('canvas');
-            temp.width = state.width; temp.height = state.height;
-            const tctx = temp.getContext('2d');
-            tctx.translate(dir === 'h' ? state.width : 0, dir === 'v' ? state.height : 0);
-            tctx.scale(dir === 'h' ? -1 : 1, dir === 'v' ? -1 : 1);
-            tctx.drawImage(layer.canvas, 0, 0);
-            layer.ctx.clearRect(0, 0, state.width, state.height);
-            layer.ctx.drawImage(temp, 0, 0);
+        state.layers.forEach(l => {
+            const t = document.createElement('canvas');
+            t.width = state.width; t.height = state.height;
+            const c = t.getContext('2d');
+            c.translate(dir === 'h' ? state.width : 0, dir === 'v' ? state.height : 0);
+            c.scale(dir === 'h' ? -1 : 1, dir === 'v' ? -1 : 1);
+            c.drawImage(l.canvas, 0, 0);
+            l.ctx.clearRect(0, 0, state.width, state.height);
+            l.ctx.drawImage(t, 0, 0);
         });
-        syncLayersDOM();
-        pushHistory();
+        syncLayersDOM(); pushHistory();
     }
     function invertColors() {
-        state.layers.forEach(layer => {
-            const imgData = layer.ctx.getImageData(0, 0, state.width, state.height);
-            const d = imgData.data;
-            for (let i = 0; i < d.length; i += 4) {
-                d[i] = 255 - d[i];
-                d[i + 1] = 255 - d[i + 1];
-                d[i + 2] = 255 - d[i + 2];
+        state.layers.forEach(l => {
+            const d = l.ctx.getImageData(0, 0, state.width, state.height), a = d.data;
+            for (let i = 0; i < a.length; i += 4) {
+                a[i] = 255 - a[i]; a[i + 1] = 255 - a[i + 1]; a[i + 2] = 255 - a[i + 2];
             }
-            layer.ctx.putImageData(imgData, 0, 0);
+            l.ctx.putImageData(d, 0, 0);
         });
-        syncLayersDOM();
-        pushHistory();
+        syncLayersDOM(); pushHistory();
     }
-    function saveCanvasAs(format) {
-        const composed = composeAllLayersToCanvas(format === 'jpeg');
-        const link = document.createElement('a');
-        link.download = `aero-paint-${Date.now()}.${format === 'jpeg' ? 'jpg' : 'png'}`;
-        link.href = composed.toDataURL(`image/${format}`, 0.92);
-        link.click();
-        showToast('Изображение сохранено');
+    function saveCanvasAs(fmt) {
+        const c = composeAllLayersToCanvas(fmt === 'jpeg');
+        const a = document.createElement('a');
+        a.download = `aero-paint-${Date.now()}.${fmt === 'jpeg' ? 'jpg' : 'png'}`;
+        a.href = c.toDataURL(`image/${fmt}`, 0.92);
+        a.click();
+        showToast('Сохранено');
     }
-
     document.getElementById('open-image-input').addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
             const img = new Image();
             img.onload = () => {
                 newCanvas(img.width, img.height);
-                const base = state.layers[0];
-                base.ctx.clearRect(0, 0, state.width, state.height);
-                base.ctx.drawImage(img, 0, 0);
-                syncLayersDOM();
-                pushHistory();
+                const b = state.layers[0];
+                b.ctx.clearRect(0, 0, state.width, state.height);
+                b.ctx.drawImage(img, 0, 0);
+                syncLayersDOM(); pushHistory();
             };
             img.src = ev.target.result;
         };
-        reader.readAsDataURL(file);
-        e.target.value = '';
+        r.readAsDataURL(f); e.target.value = '';
     });
     document.getElementById('open-layer-input').addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
             const img = new Image();
-            img.onload = () => {
-                addNewLayer(file.name.replace(/\.[^.]+$/, ''), img);
-                showToast('Изображение добавлено как слой');
-            };
+            img.onload = () => { addNewLayer(f.name.replace(/\.[^.]+$/, ''), img); showToast('Добавлено как слой'); };
             img.src = ev.target.result;
         };
-        reader.readAsDataURL(file);
-        e.target.value = '';
+        r.readAsDataURL(f); e.target.value = '';
     });
 
     // ======================= КНОПКИ ОКНА =======================
@@ -2675,32 +2412,28 @@
     });
     document.getElementById('theme-switch-btn').addEventListener('click', () => {
         currentThemeIndex = (currentThemeIndex + 1) % themes.length;
-        const theme = themes[currentThemeIndex];
-        wallpaperLayer.className = theme.id;
-        scenerySvg.style.opacity = theme.showHills ? '1' : '0';
-        document.getElementById('theme-label').textContent = `Обои: ${theme.name}`;
+        const t = themes[currentThemeIndex];
+        wallpaperLayer.className = t.id;
+        scenerySvg.style.opacity = t.showHills ? '1' : '0';
+        document.getElementById('theme-label').textContent = `Обои: ${t.name}`;
         sfx.playGlassClick();
     });
     let soundEnabled = true;
     document.getElementById('sound-toggle-btn').addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        sfx.enabled = soundEnabled;
+        soundEnabled = !soundEnabled; sfx.enabled = soundEnabled;
         document.getElementById('sound-label').textContent = soundEnabled ? 'Звук: Вкл' : 'Звук: Выкл';
         if (soundEnabled) sfx.playGlassClick();
     });
     document.getElementById('btn-pressure-toggle').addEventListener('click', () => {
         state.pressureEnabled = !state.pressureEnabled;
-        const btn = document.getElementById('btn-pressure-toggle');
-        btn.classList.toggle('toggle-active', state.pressureEnabled);
+        document.getElementById('btn-pressure-toggle').classList.toggle('toggle-active', state.pressureEnabled);
         document.getElementById('pressure-btn-label').textContent = state.pressureEnabled ? 'Нажим пера: Вкл' : 'Нажим пера: Выкл';
         document.getElementById('pressure-readout').textContent = state.pressureEnabled ? 'Перо: Авто' : 'Перо: Откл';
         sfx.playGlassClick();
     });
     document.getElementById('btn-undo').addEventListener('click', undo);
     document.getElementById('btn-redo').addEventListener('click', redo);
-    document.getElementById('zoom-slider').addEventListener('input', (e) => {
-        applyZoom(parseInt(e.target.value, 10));
-    });
+    document.getElementById('zoom-slider').addEventListener('input', (e) => applyZoom(parseInt(e.target.value, 10)));
 
     // ======================= МОДАЛКИ / TOAST =======================
     const modalBackdrop = document.getElementById('aero-modal-backdrop');
@@ -2711,63 +2444,54 @@
         modalBody.innerHTML = html;
         modalBackdrop.classList.add('open');
     }
-    function closeAeroModal() {
-        modalBackdrop.classList.remove('open');
-    }
+    function closeAeroModal() { modalBackdrop.classList.remove('open'); }
     document.getElementById('modal-close-x').addEventListener('click', closeAeroModal);
-    modalBackdrop.addEventListener('click', (e) => {
-        if (e.target === modalBackdrop) closeAeroModal();
-    });
+    modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeAeroModal(); });
     let toastTimer = null;
     function showToast(text) {
-        const toast = document.getElementById('aero-toast');
-        toast.textContent = text;
-        toast.classList.add('show');
+        const t = document.getElementById('aero-toast');
+        t.textContent = text; t.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
     }
 
     // ======================= ГОРЯЧИЕ КЛАВИШИ =======================
-    document.addEventListener('keydown', (e) => {
-        // Не перехватываем, если пользователь вводит текст
-        const tag = (e.target.tagName || '').toLowerCase();
-        const isTyping = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
+    function isTypingTarget(t) {
+        if (!t) return false;
+        const tag = (t.tagName || '').toLowerCase();
+        return tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable;
+    }
+    window.addEventListener('keydown', (e) => {
         const ctrl = e.ctrlKey || e.metaKey;
-
-        if (ctrl && !isTyping) {
-            switch (e.key.toLowerCase()) {
-                case 'z':
-                    e.preventDefault();
-                    if (e.shiftKey) redo(); else undo();
-                    return;
-                case 'y': e.preventDefault(); redo(); return;
-                case 's': e.preventDefault(); saveCanvasAs('png'); return;
-                case 'n': e.preventDefault(); handleAction('new-canvas'); return;
-                case 'o': e.preventDefault(); handleAction('open-file'); return;
-                case 'i': e.preventDefault(); invertColors(); return;
-                case 'j': e.preventDefault(); duplicateActiveLayer(); return;
-                case 'e': e.preventDefault(); mergeLayerDown(); return;
-            }
-        }
-        if (!ctrl && !isTyping) {
+        const typing = isTypingTarget(e.target);
+        if (ctrl && !typing) {
+            const k = e.key.toLowerCase();
+            if (k === 'z') { e.preventDefault(); e.stopPropagation(); if (e.shiftKey) redo(); else undo(); return; }
+            if (k === 'y') { e.preventDefault(); e.stopPropagation(); redo(); return; }
+            if (k === 's') { e.preventDefault(); e.stopPropagation(); saveCanvasAs('png'); return; }
+            if (k === 'n') { e.preventDefault(); e.stopPropagation(); handleAction('new-canvas'); return; }
+            if (k === 'o') { e.preventDefault(); e.stopPropagation(); handleAction('open-file'); return; }
+            if (k === 'i') { e.preventDefault(); e.stopPropagation(); invertColors(); return; }
+            if (k === 'j') { e.preventDefault(); e.stopPropagation(); duplicateActiveLayer(); return; }
+            if (k === 'e') { e.preventDefault(); e.stopPropagation(); mergeLayerDown(); return; }
+        } else if (!ctrl && !typing) {
             if (e.key.toLowerCase() === 'x') {
-                const tmp = state.primaryColor;
+                const t = state.primaryColor;
                 state.primaryColor = state.secondaryColor;
-                state.secondaryColor = tmp;
-                updateColorIndicators();
-                syncWheelToCurrentTarget();
+                state.secondaryColor = t;
+                updateColorIndicators(); syncWheelToCurrentTarget();
             } else if (e.key === 'Delete' || e.key === 'Backspace') {
-                clearActiveLayer();
+                e.preventDefault(); clearActiveLayer();
             }
         }
-    });
+    }, true);
 
     // ======================= ИНИЦИАЛИЗАЦИЯ =======================
     updateColorIndicators();
     applyZoom(1);
     selectTool('pencil');
     syncLayersDOM();
-    pushHistory(); // начальный снимок
+    pushHistory();
     requestAnimationFrame(animateBackground);
     updateHistoryButtons();
     document.addEventListener('pointerdown', () => sfx.init(), { once: true });
