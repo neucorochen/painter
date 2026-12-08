@@ -212,19 +212,6 @@
     .ribbon-btn:active:not(:disabled) { transform: translateY(1px); }
     .ribbon-btn:disabled { opacity: 0.45; cursor: default; }
     .ribbon-sep { width: 1px; height: 18px; background: #b5cfe8; margin: 0 2px; }
-    .ribbon-btn.toggle-active {
-        border-color: #0e68c4;
-        background: linear-gradient(180deg, #7cc4ff 0%, #2a93f5 49%, #0e76de 51%, #42a6ff 100%);
-        color: #ffffff;
-        box-shadow: inset 0 1px 2px rgba(0,35,80,0.35), 0 0 7px rgba(20,135,245,0.6);
-    }
-    .pressure-dot-indicator {
-        width: 7px; height: 7px; border-radius: 50%;
-        background: #8aa8c7; display: inline-block;
-    }
-    .ribbon-btn.toggle-active .pressure-dot-indicator {
-        background: #6eff8a; box-shadow: 0 0 6px #6eff8a;
-    }
     .workspace-body { flex: 1; display: flex; min-height: 0; overflow: hidden; }
     .left-toolbox {
         width: 86px;
@@ -855,12 +842,6 @@
                     <span>Сохранить...</span>
                 </button>
                 <div class="ribbon-sep"></div>
-                <button class="ribbon-btn toggle-active" id="btn-pressure-toggle" title="Чувствительность к нажиму пера">
-                    <span class="pressure-dot-indicator"></span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
-                    <span id="pressure-btn-label">Нажим пера: Вкл</span>
-                </button>
-                <div class="ribbon-sep"></div>
                 <div id="text-ribbon-controls" style="display: none; align-items: center; gap: 6px;">
                     <span style="font-size: 11px; font-weight: 600; color: #204a74;">Шрифт:</span>
                     <select id="font-family-select" class="ribbon-btn" style="padding: 0 4px;">
@@ -1059,9 +1040,6 @@
 (function () {
     'use strict';
 
-    // Планшет: гарантируем фокус документа
-    window.addEventListener('pointerdown', () => { try { window.focus(); } catch (e) {} }, true);
-
     // ======================= ЗВУК =======================
     class AeroSoundEngine {
         constructor() { this.enabled = true; this.ctx = null; }
@@ -1117,12 +1095,16 @@
     ];
     let currentThemeIndex = 0;
     let bubbles = [];
+    let bgRafId = null;
+    let bgRunning = false;
+
     function resizeBgCanvas() {
         bgCanvas.width = window.innerWidth;
         bgCanvas.height = window.innerHeight;
     }
     window.addEventListener('resize', resizeBgCanvas);
     resizeBgCanvas();
+
     function createBubble(randomY = true) {
         const radius = 12 + Math.random() * 34;
         return {
@@ -1136,6 +1118,7 @@
         };
     }
     for (let i = 0; i < 24; i++) bubbles.push(createBubble(true));
+
     function drawAeroBubble(t, x, y, r, hue = 190) {
         t.save();
         const g = t.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
@@ -1155,7 +1138,7 @@
         t.fillStyle = 'rgba(255,255,255,0.65)'; t.fill();
         t.restore();
     }
-    function animateBackground() {
+    function drawBackgroundFrame() {
         bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
         for (let i = 0; i < bubbles.length; i++) {
             const b = bubbles[i];
@@ -1164,8 +1147,42 @@
             drawAeroBubble(bgCtx, dx, b.y, b.r, b.hueShift);
             if (b.y < -b.r - 20) bubbles[i] = createBubble(false);
         }
-        requestAnimationFrame(animateBackground);
     }
+    function animateBackground() {
+        if (!bgRunning) return;
+        drawBackgroundFrame();
+        bgRafId = requestAnimationFrame(animateBackground);
+    }
+    function startBackground() {
+        if (bgRunning) return;
+        bgRunning = true;
+        resizeBgCanvas();
+        bgRafId = requestAnimationFrame(animateBackground);
+    }
+    function stopBackground() {
+        bgRunning = false;
+        if (bgRafId) { cancelAnimationFrame(bgRafId); bgRafId = null; }
+    }
+
+    // При возврате на вкладку — перерисовываем всё заново (лечит чёрный экран в LibreWolf)
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+            // Перерисовка фона
+            resizeBgCanvas();
+            drawBackgroundFrame();
+            startBackground();
+            // Перерисовка слоёв
+            if (typeof syncLayersDOM === 'function' && state.layers.length) {
+                syncLayersDOM();
+            }
+            // Перерисовка HSV-круга, если открыт
+            if (typeof drawColorWheel === 'function' && cwPopover && cwPopover.classList.contains('open')) {
+                drawColorWheel();
+            }
+        } else {
+            stopBackground();
+        }
+    });
 
     // ======================= СОСТОЯНИЕ =======================
     const layersStackEl = document.getElementById('layers-stack');
@@ -1182,7 +1199,6 @@
         brushSize: 8, pencilSize: 1, eraserSize: 12,
         sprayRadius: 18, shapeThickness: 3,
         fillMode: 'outline',
-        pressureEnabled: true,
         zoom: 1,
         showGrid: false,
         isDrawing: false,
@@ -1231,6 +1247,7 @@
     }
 
     // ======================= СЛОИ =======================
+    // ВАЖНО: не используем willReadFrequently — в Firefox/LibreWolf с ним бывают баги при putImageData
     function createLayerObject(name, fill = null) {
         const id = 'layer_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
         const w = Math.max(32, state.width || 760);
@@ -1240,7 +1257,7 @@
         canvas.className = 'layer-canvas';
         canvas.style.width = `${w * state.zoom}px`;
         canvas.style.height = `${h * state.zoom}px`;
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const ctx = canvas.getContext('2d');
         if (fill) { ctx.fillStyle = fill; ctx.fillRect(0, 0, w, h); }
         return { id, name: name || `Слой ${state.layerCounter++}`, visible: true, opacity: 1, blendMode: 'source-over', canvas, ctx };
     }
@@ -1485,7 +1502,7 @@
                 const c = document.createElement('canvas');
                 c.width = snap.width; c.height = snap.height;
                 c.className = 'layer-canvas';
-                const cx = c.getContext('2d', { willReadFrequently: true });
+                const cx = c.getContext('2d');
                 cx.putImageData(item.data, 0, 0);
                 return { id: item.id, name: item.name, visible: item.visible, opacity: item.opacity, blendMode: item.blendMode, canvas: c, ctx: cx };
             });
@@ -1841,7 +1858,6 @@
         return { x: (clientX - r.left) / state.zoom, y: (clientY - r.top) / state.zoom };
     }
     function getPressureFromEvent(e) {
-        if (!state.pressureEnabled) return 1;
         const p = (typeof e.pressure === 'number') ? e.pressure : 0.5;
         if (e.pointerType === 'pen' || e.pointerType === 'touch') {
             return p > 0 ? Math.min(1, Math.max(0, p)) : 0.5;
@@ -2159,13 +2175,10 @@
         }
         syncLayersDOM();
         if (state.strokeDirty) { pushHistory(); state.strokeDirty = false; }
-        document.getElementById('pressure-readout').textContent = state.pressureEnabled ? 'Перо: Авто' : 'Перо: Откл';
+        document.getElementById('pressure-readout').textContent = 'Перо: Авто';
     }
 
-    // Ключевые слушатели для планшета
-    layersStackEl.addEventListener('pointerdown', (e) => {
-        beginStroke(e);
-    }, { passive: true });
+    layersStackEl.addEventListener('pointerdown', (e) => { beginStroke(e); }, { passive: true });
     if ('onpointerrawupdate' in window || 'PointerEvent' in window) {
         layersStackEl.addEventListener('pointerrawupdate', moveStroke, { passive: true });
     }
@@ -2424,13 +2437,6 @@
         document.getElementById('sound-label').textContent = soundEnabled ? 'Звук: Вкл' : 'Звук: Выкл';
         if (soundEnabled) sfx.playGlassClick();
     });
-    document.getElementById('btn-pressure-toggle').addEventListener('click', () => {
-        state.pressureEnabled = !state.pressureEnabled;
-        document.getElementById('btn-pressure-toggle').classList.toggle('toggle-active', state.pressureEnabled);
-        document.getElementById('pressure-btn-label').textContent = state.pressureEnabled ? 'Нажим пера: Вкл' : 'Нажим пера: Выкл';
-        document.getElementById('pressure-readout').textContent = state.pressureEnabled ? 'Перо: Авто' : 'Перо: Откл';
-        sfx.playGlassClick();
-    });
     document.getElementById('btn-undo').addEventListener('click', undo);
     document.getElementById('btn-redo').addEventListener('click', redo);
     document.getElementById('zoom-slider').addEventListener('input', (e) => applyZoom(parseInt(e.target.value, 10)));
@@ -2456,6 +2462,7 @@
     }
 
     // ======================= ГОРЯЧИЕ КЛАВИШИ =======================
+    // ВАЖНО: используем e.code вместо e.key — работает независимо от раскладки (RU/EN)
     function isTypingTarget(t) {
         if (!t) return false;
         const tag = (t.tagName || '').toLowerCase();
@@ -2465,22 +2472,34 @@
         const ctrl = e.ctrlKey || e.metaKey;
         const typing = isTypingTarget(e.target);
         if (ctrl && !typing) {
-            const k = e.key.toLowerCase();
-            if (k === 'z') { e.preventDefault(); e.stopPropagation(); if (e.shiftKey) redo(); else undo(); return; }
-            if (k === 'y') { e.preventDefault(); e.stopPropagation(); redo(); return; }
-            if (k === 's') { e.preventDefault(); e.stopPropagation(); saveCanvasAs('png'); return; }
-            if (k === 'n') { e.preventDefault(); e.stopPropagation(); handleAction('new-canvas'); return; }
-            if (k === 'o') { e.preventDefault(); e.stopPropagation(); handleAction('open-file'); return; }
-            if (k === 'i') { e.preventDefault(); e.stopPropagation(); invertColors(); return; }
-            if (k === 'j') { e.preventDefault(); e.stopPropagation(); duplicateActiveLayer(); return; }
-            if (k === 'e') { e.preventDefault(); e.stopPropagation(); mergeLayerDown(); return; }
+            // e.code не зависит от раскладки: KeyZ, KeyY, KeyS, KeyN, KeyO, KeyI, KeyJ, KeyE
+            switch (e.code) {
+                case 'KeyZ':
+                    e.preventDefault(); e.stopPropagation();
+                    if (e.shiftKey) redo(); else undo();
+                    return;
+                case 'KeyY':
+                    e.preventDefault(); e.stopPropagation(); redo(); return;
+                case 'KeyS':
+                    e.preventDefault(); e.stopPropagation(); saveCanvasAs('png'); return;
+                case 'KeyN':
+                    e.preventDefault(); e.stopPropagation(); handleAction('new-canvas'); return;
+                case 'KeyO':
+                    e.preventDefault(); e.stopPropagation(); handleAction('open-file'); return;
+                case 'KeyI':
+                    e.preventDefault(); e.stopPropagation(); invertColors(); return;
+                case 'KeyJ':
+                    e.preventDefault(); e.stopPropagation(); duplicateActiveLayer(); return;
+                case 'KeyE':
+                    e.preventDefault(); e.stopPropagation(); mergeLayerDown(); return;
+            }
         } else if (!ctrl && !typing) {
-            if (e.key.toLowerCase() === 'x') {
+            if (e.code === 'KeyX') {
                 const t = state.primaryColor;
                 state.primaryColor = state.secondaryColor;
                 state.secondaryColor = t;
                 updateColorIndicators(); syncWheelToCurrentTarget();
-            } else if (e.key === 'Delete' || e.key === 'Backspace') {
+            } else if (e.code === 'Delete' || e.code === 'Backspace') {
                 e.preventDefault(); clearActiveLayer();
             }
         }
@@ -2492,7 +2511,7 @@
     selectTool('pencil');
     syncLayersDOM();
     pushHistory();
-    requestAnimationFrame(animateBackground);
+    startBackground();
     updateHistoryButtons();
     document.addEventListener('pointerdown', () => sfx.init(), { once: true });
 
